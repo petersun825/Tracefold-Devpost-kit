@@ -1883,6 +1883,338 @@ select {
   }
 }
 </style>
+    <style>#equipmentButton {
+  margin-left: auto;
+}
+#equipmentButton svg,
+#equipmentTitle svg {
+  color: var(--mint);
+}
+#tourTools,
+#analyzerTools {
+  margin-left: 0;
+}
+#equipment {
+  width: min(880px, 94vw);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  scroll-padding-top: 70px;
+}
+#equipmentTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#equipmentClose {
+  padding: 0 8px;
+}
+.equipmentBody {
+  padding: 24px;
+  font-size: 14px;
+  color: #bcc7d4;
+  line-height: 1.55;
+}
+.equipmentBody h3 {
+  font-size: clamp(21px, 3vw, 27px);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  margin-bottom: 4px;
+}
+.equipmentBody > p {
+  max-width: 78ch;
+}
+.equipmentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-block: 20px 16px;
+}
+.equipmentGrid section {
+  min-width: 0;
+  border-radius: 10px;
+  padding: 19px;
+  background: #101419;
+  border: 1px solid #2d3540;
+}
+.equipmentGrid h4 {
+  margin: 0 0 15px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 590;
+  letter-spacing: -0.3px;
+}
+.equipmentGrid label {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.equipmentGrid select {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 39px;
+  padding-inline: 9px;
+}
+.equipmentGrid select:disabled {
+  cursor: default;
+  color: #d8dce2;
+  opacity: 0.85;
+}
+#deviceType {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  background: #080c10;
+  border: 1px solid #29333d;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+#deviceType button {
+  flex: 1;
+  font-size: 13px;
+  min-height: 33px;
+  color: #b9c4cf;
+  padding-inline: 5px;
+  border: 0;
+  background-color: transparent;
+}
+#deviceType button[aria-pressed='true'] {
+  background: #193631;
+  color: var(--mint);
+  border-radius: 5px;
+}
+#unitInfo,
+#fitResult {
+  font-size: 13px;
+}
+#unitInfo {
+  border-top: 1px solid #2b343c;
+  margin-top: 19px;
+  padding-top: 16px;
+}
+.equipmentGrid strong {
+  display: block;
+  font-weight: 570;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+#unitSources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+}
+.equipmentBody a {
+  color: var(--mint);
+  text-decoration-color: #437568;
+  text-underline-offset: 3px;
+}
+#fitResult {
+  border-radius: 8px;
+  padding: 14px;
+  background: #1b232e;
+}
+#fitHeading {
+  color: #97beff;
+}
+#fitResult:is([data-state='linux'], [data-state='other']) {
+  background: #2a231b;
+}
+#fitResult:is([data-state='linux'], [data-state='other']) strong {
+  color: var(--amber);
+}
+#fitResult[data-state='import'] {
+  background: #132c27;
+}
+#fitResult[data-state='import'] strong {
+  color: var(--mint);
+}
+#equipmentAction {
+  width: 100%;
+  margin-top: 11px;
+}
+.equipmentBody details {
+  border: 1px solid #36404b;
+  border-radius: 9px;
+  padding: 0 17px;
+}
+.equipmentBody summary {
+  list-style: none;
+  padding: 13px 0;
+  font-weight: 560;
+  cursor: pointer;
+  color: var(--ink);
+}
+.equipmentBody summary::-webkit-details-marker {
+  display: none;
+}
+.equipmentBody summary::before {
+  display: inline-block;
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid var(--mint);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(-45deg);
+  margin-right: 11px;
+}
+.equipmentBody details[open] summary::before {
+  transform: translateY(-3px) rotate(45deg);
+}
+.equipmentBody details[open] {
+  padding-bottom: 16px;
+}
+#kernelHelp p {
+  margin-bottom: 12px;
+}
+#kernelHelp code {
+  font-size: 13px;
+}
+.kernelExample {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: 13px;
+  margin: 18px 0;
+  gap: 8px;
+}
+.kernelExample div {
+  background: var(--bg);
+  border-radius: 7px;
+  padding: 12px;
+}
+.kernelExample code {
+  display: block;
+  margin-bottom: 4px;
+}
+.kernelExample div:nth-child(2) code {
+  color: #bca6ff;
+}
+@media (max-width: 1080px) {
+  #startTour span {
+    display: none;
+  }
+}
+@media (max-width: 974px) {
+  .nav .edition,
+  .nav:has(#analyzerTools:not([hidden])) #equipmentButton span {
+    display: none;
+  }
+}
+@media (max-width: 785px) {
+  #export span {
+    display: none;
+  }
+  .equipmentBody {
+    padding: 16px;
+  }
+  .equipmentGrid section {
+    padding: 15px;
+  }
+}
+@media (max-width: 680px) {
+  .equipmentGrid,
+  .kernelExample {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #equipment {
+    max-width: 96vw;
+  }
+  #equipmentButton span {
+    display: none;
+  }
+}
+@media (max-width: 385px) {
+  .nav {
+    gap: 5px;
+  }
+  #skipTour span {
+    display: none;
+  }
+  .equipmentBody {
+    padding: 12px;
+  }
+  #deviceType button,
+  .equipmentGrid select {
+    font-size: 12px;
+  }
+  .equipmentGrid section {
+    padding: 12px;
+  }
+  #equipment .toolbar {
+    padding-inline: 13px;
+  }
+}
+
+#modelList {
+  margin-top: 16px;
+  font-size: 13px;
+}
+#modelList summary {
+  font-weight: 500;
+  color: var(--mint);
+  padding-block: 10px;
+}
+#modelRows {
+  margin-top: 12px;
+}
+#modelRows button {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  display: grid;
+  grid-template-columns: 1fr 2.2fr 100px 17px;
+  justify-content: initial;
+  background: transparent;
+  padding: 8px 4px;
+  border: 0;
+  border-top: 1px solid #2d3540;
+  border-radius: 0;
+}
+#modelRows b {
+  font-weight: 550;
+  color: var(--ink);
+}
+#modelRows small {
+  font:
+    12px Mono,
+    monospace;
+  color: #c1ccda;
+}
+#modelRows svg {
+  color: var(--mint);
+}
+.equipmentBody a svg {
+  width: 13px;
+  height: 13px;
+  margin-left: 3px;
+}
+#kernelHelp a {
+  display: inline-block;
+  margin-right: 14px;
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  #modelRows button {
+    grid-template-columns: 1fr auto;
+    gap: 2px 5px;
+  }
+  #modelRows b {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  #modelRows svg {
+    display: none;
+  }
+  #modelRows small {
+    font-size: 11px;
+  }
+}
+</style>
   </head>
   <body>
     <header>
@@ -1893,6 +2225,14 @@ select {
           >Tracefold
         </div>
         <span class="edition">QNX 8.0</span>
+        <button
+          id="equipmentButton"
+          data-icon="building"
+          aria-label="Equipment guide"
+          title="Equipment guide"
+        >
+          <span>Equipment guide</span>
+        </button>
         <div class="tools" id="tourTools">
           <button id="skipTour">Open analyzer <span data-icon="exit"></span></button>
         </div>
@@ -2142,6 +2482,109 @@ select {
         <button id="close" class="quiet" data-icon="x" aria-label="Close"></button>
       </div>
       <div id="content"></div>
+    </dialog>
+    <dialog id="equipment" aria-labelledby="equipmentTitle">
+      <div class="toolbar">
+        <h2 id="equipmentTitle" data-icon="building">Equipment guide</h2>
+        <button
+          id="equipmentClose"
+          class="quiet"
+          data-icon="x"
+          aria-label="Close equipment guide"
+          autofocus
+        ></button>
+      </div>
+      <div class="equipmentBody">
+        <h3>Can I trace this air handler?</h3>
+        <p>
+          Tracefold reads QNX 8.0 thread events from a controller or gateway. The demo uses synthetic data. No
+          physical unit has been verified.
+        </p>
+        <details id="modelList">
+          <summary>Browse all manufacturers and models</summary>
+          <p>
+            Choose a configuration to check it. An unknown OS means we have no evidence of QNX on that device.
+          </p>
+          <div id="modelRows"></div>
+        </details>
+        <div class="equipmentGrid">
+          <section aria-labelledby="unitHeading">
+            <h4 id="unitHeading">1 &nbsp; Find your equipment</h4>
+            <label>Manufacturer<select id="maker"></select></label>
+            <label>Unit or controller<select id="unit"></select></label>
+            <div id="unitInfo" aria-live="polite">
+              <strong id="unitName"></strong>
+              <p id="unitNotes"></p>
+              <div id="unitSources"></div>
+            </div>
+          </section>
+          <section aria-labelledby="systemHeading">
+            <h4 id="systemHeading">2 &nbsp; Check the trace source</h4>
+            <div id="deviceType" role="group" aria-label="Device running the code">
+              <button id="controller" aria-pressed="true">Controller</button>
+              <button id="gateway" aria-pressed="false">Separate gateway</button>
+            </div>
+            <label
+              >Operating system<select id="kernel">
+                <option value="unknown">Unknown</option>
+                <option value="qnx">QNX OS 8.0</option>
+                <option value="linux">Linux</option>
+                <option value="other">Other OS or QNX version</option>
+              </select></label
+            >
+            <label id="captureRow"
+              >Available data<select id="captureKind">
+                <option value="none">No trace yet</option>
+                <option value="text">QNX traceprinter text</option>
+                <option value="kev">QNX binary trace (.kev)</option>
+                <option value="trend">BACnet, Modbus or trend logs</option>
+              </select></label
+            >
+            <div id="fitResult" role="status">
+              <strong id="fitHeading"></strong>
+              <p id="fitNote"></p>
+            </div>
+            <button id="equipmentAction" hidden></button>
+          </section>
+        </div>
+        <details id="kernelHelp">
+          <summary>What does the kernel do?</summary>
+          <p>
+            An air handler moves air. Its controller runs software that reads sensors and adjusts the fan. The
+            kernel is the core of that controller’s operating system. The QNX 8.0 microkernel chooses which
+            thread runs on each CPU, handles timers and passes messages between processes. A thread is one
+            stream of work, such as the fan update. A waiting thread can let other work use the CPU.
+          </p>
+          <div class="kernelExample" aria-label="Synthetic fan controller example">
+            <div><code>RUNNING</code>Fan software requests a pressure reading.</div>
+            <div><code>REPLY · 4.82 ms</code>The service has received the request. The fan thread waits.</div>
+            <div><code>RUNNING</code>The fan thread resumes and finishes the update.</div>
+          </div>
+          <p>
+            In the synthetic demo, the wait takes 71% of a 6.83 ms cycle. The trace shows when the thread
+            waited. To find out why, inspect the service between <code>MsgReceive</code> and
+            <code>MsgReply</code>.
+          </p>
+          <p>
+            QNX OS 8.0 ships the instrumented kernel <code>procnto-smp-instr</code>. On an authorized QNX test
+            target, <code>uname -a</code> shows the OS release and <code>tracelogger</code> records kernel
+            events. On the host, <code>traceprinter</code> converts the recording to text for Tracefold. A
+            gateway trace only shows threads on that gateway. It cannot expose a remote controller’s kernel.
+          </p>
+          <a
+            href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >QNX microkernel reference</a
+          >
+          <a
+            href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/trace.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Kernel instrumentation</a
+          >
+        </details>
+      </div>
     </dialog>
     <div id="tip" hidden></div>
 
@@ -2991,7 +3434,15 @@ $('pan').querySelector('input').oninput = (e) => {
   draw();
 };
 window.onkeydown = (e) => {
-  if ($('analyzer').hidden || $('dialog').open || e.ctrlKey || e.metaKey || e.target.matches('input')) return;
+  if (
+    $('equipment').open ||
+    $('analyzer').hidden ||
+    $('dialog').open ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.target.matches('input')
+  )
+    return;
   const id = { '+': 'in', '=': 'in', '-': 'out', 0: 'fit' }[e.key];
   if (id) $(id).click();
 };
@@ -3849,10 +4300,12 @@ document.fonts.ready.then(draw);
   }
   $('startTour').onclick = start;
   $('skipTour').onclick = openAnalyzer;
+  $('equipment').addEventListener('openGuide', () => stop());
   window.addEventListener('keydown', (event) => {
     if (
       $('tour').hidden ||
       $('dialog').open ||
+      $('equipment').open ||
       event.target.matches('input') ||
       event.ctrlKey ||
       event.metaKey ||
@@ -3867,6 +4320,299 @@ document.fonts.ready.then(draw);
   estimate();
   if (location.hash === '#analyzer') openAnalyzer();
   else start();
+})();
+
+</script>
+    <script>
+'use strict';
+(() => {
+  // Manufacturer references identify models and options. Only a controller-specific
+  // OS reference can supply a default kernel. A model number never establishes QNX support.
+  const carrier = 'https://www.carrier.com/us/en/commercial/airside/';
+  const trane =
+    'https://www.trane.com/commercial/north-america/us/en/products-systems/airside-equipment/performance-air-handlers/';
+  const daikin = 'https://www.daikinapplied.com/products/air-handlers/';
+  const jci = 'https://www.johnsoncontrols.com/hvac-equipment/air-handling-units';
+  const fanManual = [
+    'MicroTech 4 manual, p. 33',
+    'https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM%201329-3_051126.pdf/#page=33',
+  ];
+  const fanNote =
+    'For the MicroTech 4 EC fan array option, look under About This Array → Main BSP. Ask Daikin to identify the OS behind that version. The array and main air handler may use different controllers.';
+  const units = {
+    Carrier: [
+      {
+        model: '39MN / 39MW · TruVu MPC',
+        title: 'AERO 39M · Linux documented',
+        note: 'Carrier lists the 39MN for indoor use and the 39MW for outdoors. Its TruVu MPC manual describes Linux starting up. This applies only to that controller option. The exact kernel version is unspecified.',
+        url: carrier + '39m/',
+        manual: [
+          '39M-34SI, p. 33',
+          'https://brandportal.carrier.com/asset/07215bc4-13b2-4a69-a935-356f79d51d56/39M-34SI.pdf#page=33',
+        ],
+        os: 'linux',
+      },
+      {
+        model: '39MN / 39MW · UC Open XP',
+        title: 'AERO 39M · UC Open XP',
+        note: 'Carrier also lists UC Open XP controls for the 39M. Check the installed board and firmware with the controls team. The TruVu MPC operating system does not establish which OS this option runs.',
+        url: carrier + '39m/',
+      },
+      {
+        model: '39L · Low profile',
+        title: 'AERO 39L · Indoor air handler',
+        note: 'Find the controller that reads supply pressure and commands fan speed in the controls submittal. Ask the integrator for its board model, operating system and trace access.',
+        url: carrier + '39l/',
+      },
+      {
+        model: '39S · 39SH / 39SV / 39SM / 39SR',
+        title: 'AERO 39S · Compact air handlers',
+        note: '39SH is indoor horizontal, 39SV indoor vertical, 39SM indoor modular and 39SR outdoor. These codes describe the enclosure. Identify the controller running the fan sequence separately.',
+        url: carrier + '39s/',
+      },
+      {
+        model: '39CC · Custom',
+        title: 'AERO 39CC · Custom air handler',
+        note: 'Use the project’s controls drawings to find the processor that runs the fan loop. A local drive and a supervisory controller may run different operating systems.',
+        url: carrier + '39cc/',
+      },
+      {
+        model: '39DC · Data center',
+        title: '39DC · Data center air handler',
+        note: 'Check which controller coordinates airflow. Its timing data can only describe the code on that processor, even if it commands several fans.',
+        url: carrier + '39dc/',
+      },
+    ],
+    Trane: [
+      {
+        model: 'UCCA · Climate Changer',
+        title: 'UCCA · Symbio 500',
+        note: 'Trane documents a factory-mounted Symbio 500 controller. Confirm the installed hardware revision, OS and whether a developer can export kernel events.',
+        url: trane + 'ucca.html',
+      },
+      {
+        model: 'CSAA / PSCA · Climate Changer',
+        title: 'Semi-custom · Optional Symbio 500',
+        note: 'Check the submittal for the optional factory-mounted Symbio 500 or a field controller. Identify which one runs the supply fan sequence before checking its OS.',
+        url: trane + 'csaa.html',
+      },
+    ],
+    'Daikin Applied': [
+      {
+        model: 'CAH / CAC · Vision',
+        title: 'Vision · Indoor air handler',
+        note: fanNote,
+        url: daikin + 'vision',
+        manual: fanManual,
+      },
+      {
+        model: 'OAH / OAC · Skyline',
+        title: 'Skyline · Outdoor air handler',
+        note: fanNote,
+        url: daikin + 'skyline',
+        manual: fanManual,
+      },
+    ],
+    'Johnson Controls': [
+      {
+        model: 'AMI · Modular',
+        title: 'AMI · Modular air handler',
+        note: 'Use the controls schedule to identify the installed automation controller and ask for the firmware version. A modular unit designation alone cannot establish the OS.',
+        url: jci + '/ami-modular-units',
+      },
+      {
+        model: 'YORK Solution',
+        title: 'YORK Solution · Air handler',
+        note: 'Trace the supply fan command back to the controller running the control sequence. Ask the project integrator to confirm the OS and trace export options for that device.',
+        url: jci,
+      },
+      {
+        model: 'YORK MC · CRAH',
+        title: 'MC · Computer room air handler',
+        note: 'Check whether fan logic runs in the room controller or on the unit. For timing analysis you need a trace captured on the processor running that code.',
+        url: jci,
+      },
+    ],
+    Siemens: [
+      {
+        model: 'Desigo PXC4 / PXC5 / PXC7',
+        title: 'Desigo PXC · Automation controllers',
+        note: 'These building automation controllers can run HVAC sequences. Check which PXC runs yours and ask Siemens about the OS and tracing for its exact firmware.',
+        url: 'https://www.siemens.com/en-us/products/desigo/pxc/',
+      },
+    ],
+    'Other or custom': [
+      {
+        model: 'Field-installed controller',
+        title: 'Custom controls or retrofit',
+        note: 'Follow the control sequence to the board running it. Verify its OS from the system image or vendor documentation. For a custom QNX 8.0 build, confirm that kernel instrumentation is available.',
+      },
+    ],
+  };
+
+  const guide = $('equipment');
+  const maker = $('maker');
+  const unit = $('unit');
+  const os = $('kernel');
+  const capture = $('captureKind');
+  const action = $('equipmentAction');
+  const selectedUnit = () => units[maker.value][unit.selectedIndex];
+  const isGateway = () => $('gateway').getAttribute('aria-pressed') === 'true';
+
+  function verdict() {
+    if (os.value === 'unknown')
+      return [
+        'Confirm the operating system',
+        'Ask the controls engineer for the board model, firmware and OS version. Check whether it runs QNX OS 8.0 and permits kernel tracing.',
+      ];
+    if (os.value !== 'qnx')
+      return [
+        'No direct QNX 8.0 trace',
+        isGateway()
+          ? 'Tracefold needs QNX 8.0 thread events from the gateway itself.'
+          : 'Tracefold cannot read kernel events from this controller. If a separate QNX gateway handles requests, check that device instead.',
+      ];
+    switch (capture.value) {
+      case 'trend':
+        return [
+          'A kernel trace is required',
+          'Building network logs show values and messages. They cannot tell you when a thread was waiting for a CPU or a reply.',
+          'guide',
+        ];
+      case 'kev':
+        return [
+          'Convert the recording first',
+          'Use QNX SDP 8.0 traceprinter to convert the .kev file to text with cycle timestamps and thread events. The browser accepts text only.',
+          'guide',
+        ];
+      case 'text':
+        return [
+          'Candidate for text import',
+          'Try the export with its clock header, CPU IDs, timestamps and THREAD events. An import checks the file format only.',
+          'import',
+        ];
+      default:
+        return [
+          'Check access to kernel events',
+          'On an authorized test system, confirm an instrumented QNX 8.0 kernel and permission to run tracelogger. Export the recording with traceprinter.',
+          'guide',
+        ];
+    }
+  }
+
+  function updateResult() {
+    const [heading, note, next] = verdict();
+    $('captureRow').hidden = os.value !== 'qnx';
+    $('fitHeading').textContent = heading;
+    $('fitNote').textContent = note + (isGateway() ? ' Only the gateway’s own threads are visible.' : '');
+    $('fitResult').dataset.state = next || os.value;
+    action.hidden = !next;
+    action.textContent = next === 'import' ? 'Import trace' : 'Open capture guide';
+    action.onclick = () => {
+      if (!next) return;
+      guide.close();
+      if ($('analyzer').hidden) $('skipTour').click();
+      $(next).click();
+    };
+  }
+
+  function selectDevice(gateway) {
+    $('controller').setAttribute('aria-pressed', String(!gateway));
+    $('gateway').setAttribute('aria-pressed', String(gateway));
+    const documented = !gateway && selectedUnit().os;
+    os.value = documented || 'unknown';
+    os.disabled = Boolean(documented);
+    capture.value = 'none';
+    updateResult();
+  }
+
+  function showUnit() {
+    const item = selectedUnit();
+    $('unitName').textContent = item.title;
+    $('unitNotes').textContent = item.note;
+    const sources = $('unitSources');
+    sources.replaceChildren();
+    if (item.url) {
+      const references = [['Product page', item.url]];
+      if (item.manual) references.push(item.manual);
+      for (const [label, url] of references) {
+        const a = document.createElement('a');
+        a.textContent = label;
+        a.insertAdjacentHTML('beforeend', icon('exit'));
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        sources.append(a);
+      }
+    }
+    selectDevice(false);
+  }
+
+  function showMaker(index = 0) {
+    unit.replaceChildren(...units[maker.value].map(({ model }) => new Option(model)));
+    unit.selectedIndex = index;
+    showUnit();
+  }
+
+  for (const [brand, options] of Object.entries(units)) {
+    options.forEach((item, index) => {
+      if (!item.url) return;
+      const row = document.createElement('button');
+      const status = item.os === 'linux' ? 'Linux' : 'OS unknown';
+      row.innerHTML =
+        '<span>' +
+        esc(brand) +
+        '</span><b>' +
+        esc(item.model) +
+        '</b><small>' +
+        status +
+        '</small>' +
+        icon('next');
+      row.onclick = () => {
+        maker.value = brand;
+        showMaker(index);
+        $('modelList').open = false;
+        unit.focus({ preventScroll: true });
+        guide.scrollTop = 0;
+      };
+      $('modelRows').append(row);
+    });
+  }
+  maker.replaceChildren(...Object.keys(units).map((name) => new Option(name)));
+  maker.onchange = () => showMaker();
+  unit.onchange = showUnit;
+  $('controller').onclick = () => {
+    if (isGateway()) selectDevice(false);
+  };
+  $('gateway').onclick = () => {
+    if (!isGateway()) selectDevice(true);
+  };
+  os.onchange = () => {
+    capture.value = 'none';
+    updateResult();
+  };
+  capture.onchange = updateResult;
+  showMaker();
+
+  for (const link of document.querySelectorAll('#kernelHelp a'))
+    link.insertAdjacentHTML('beforeend', icon('exit'));
+  function openGuide() {
+    if (guide.open) return;
+    guide.dispatchEvent(new Event('openGuide'));
+    guide.showModal();
+    guide.scrollTop = 0;
+  }
+  $('equipmentButton').onclick = openGuide;
+  $('equipmentClose').onclick = () => guide.close();
+  guide.onclose = () => {
+    if (location.hash === '#equipment') history.replaceState(null, '', location.href.split('#')[0]);
+  };
+  function followHash() {
+    if (location.hash === '#equipment') openGuide();
+    else if (guide.open) guide.close();
+  }
+  window.addEventListener('hashchange', followHash);
+  followHash();
 })();
 
 </script>
