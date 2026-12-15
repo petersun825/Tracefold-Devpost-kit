@@ -2,11 +2,17 @@
 
 Tracefold helps building controls engineers find where a QNX 8.0 controller spent its time during a late update. It runs on a Linux development host. The demo uses synthetic traces and works offline.
 
-**[Download the interactive demo](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold.html)** · [Source code](tracefold/) · [Download the source ZIP](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-source.zip) · [Codelab](tracefold/docs/CODELAB.md)
+**[Download the interactive demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)** · [Source code](tracefold/) · [Download the source ZIP](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-source.zip) · [Codelab](tracefold/docs/CODELAB.md)
 
 ## Try the demo
 
-Save `Tracefold.html` and open it in a modern browser. Choose **Play tour** for a 70-second walkthrough with narration and captions. You can also step through the screens at your own pace.
+1. Download **Tracefold-demo.zip** above. It contains a single offline HTML file.
+2. Open **Downloads**. If you still see the ZIP, double-click it to extract `Tracefold.html`. Safari may do this automatically.
+3. Open the extracted `Tracefold.html` in Safari or another modern browser. Choose **Play tour** for a 70-second narrated walkthrough with captions, or step through at your own pace.
+
+If you see HTML code on `raw.githubusercontent.com`, use the ZIP link above. GitHub serves raw HTML as plain text.
+
+## What to explore
 
 ![Tracefold showing seven supply fan updates, with cycle 4 over the 5 ms limit](tracefold/docs/onboarding.png)
 
