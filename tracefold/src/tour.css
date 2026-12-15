@@ -1,0 +1,628 @@
+#tour {
+  width: min(90%, 1140px);
+  --space: clamp(28px, 3.4vw, 54px);
+}
+#tour button {
+  font-size: 14px;
+}
+.tourNav,
+#steps,
+.tourFoot,
+.tourEnd,
+.tourTag,
+.tourEnd > span,
+.rowLabel,
+.rangeEnds,
+.stateEntry,
+#valueResult,
+#estimates label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tourNav {
+  margin: clamp(26px, 5vh, 68px) 0 24px;
+  gap: 16px;
+}
+#steps {
+  gap: 8px;
+}
+#steps button {
+  padding: 0;
+  gap: 10px;
+  color: var(--muted);
+  background: none;
+  border: none;
+}
+#steps button:not(:last-child)::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: clamp(24px, 4vw, 80px);
+  margin: 0 9px;
+  background: #333c47;
+}
+#steps button span {
+  display: grid;
+  place-content: center;
+  font: 500 13px Mono;
+  border-radius: 50%;
+  width: 28px;
+  aspect-ratio: 1;
+  border: 1px solid #43505d;
+}
+#steps button:hover,
+#steps button[aria-current] {
+  color: var(--mint);
+}
+#steps button[aria-current] span {
+  color: #08251e;
+  background: var(--mint);
+  border-color: var(--mint);
+}
+#narrate {
+  color: var(--mint);
+  background: #12241f;
+  border-color: #25534a;
+  min-width: 134px;
+}
+#narrate:hover {
+  background: #1d3532;
+}
+#tourBody {
+  border-radius: 18px;
+  border-color: #303942;
+}
+.storyStep {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  min-height: clamp(443px, 56vh, 560px);
+}
+.tourIntro,
+.tourDetail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space);
+  min-width: 0;
+}
+.tourIntro {
+  background: radial-gradient(ellipse at top left, #12343090, transparent 80%), #0e171c;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+.rooftop {
+  background: #0a1015;
+  justify-content: flex-start;
+  padding-bottom: clamp(175px, 25vh, 284px);
+  isolation: isolate;
+}
+.rooftop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(../assets/rooftop.webp) 50% 0 / cover no-repeat;
+  top: 53%;
+  mask-image: linear-gradient(transparent, #000 18%);
+}
+.tourTag {
+  justify-content: flex-start;
+  gap: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.25px;
+  font: 500 12px/1.5 Mono;
+  color: var(--mint);
+}
+#tour h1 {
+  font-size: clamp(34px, 3.65vw, 53px);
+  font-weight: 590;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  margin: 17px 0;
+  outline: none;
+}
+#tour h2 {
+  font-size: clamp(23px, 2.15vw, 32px);
+  letter-spacing: -0.035em;
+  white-space: normal;
+  margin: 12px 0 7px;
+  line-height: 1.16;
+}
+#tour p {
+  font-size: clamp(15px, 1.25vw, 18px);
+  color: #b8c5d0;
+  line-height: 1.55;
+}
+#tour .tourDetail p,
+#tour .takeaway p {
+  font-size: 15px;
+}
+.tourDetail .tourTag {
+  color: var(--muted);
+}
+.tourFoot {
+  border-top: 1px solid var(--line);
+  padding: 17px 26px;
+  gap: 16px;
+  background: #11151a;
+}
+#tourHint {
+  font: 13px Mono;
+  color: var(--muted);
+  margin-right: auto;
+}
+#nextStep {
+  padding: 0 19px;
+  min-height: 43px;
+  gap: 14px;
+}
+.tourEnd {
+  margin: 18px 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 10px;
+}
+.tourEnd > span {
+  gap: 8px;
+}
+#cyclesPlot {
+  height: clamp(128px, 17vh, 180px);
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  justify-content: space-evenly;
+  gap: 8px;
+  padding-left: 48px;
+  margin: 33px 0 46px;
+  border-bottom: 1px solid #3a424d;
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), #ffffff09 calc(25% - 1px) 25%);
+}
+.deadline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 62.5%;
+  border-bottom: 1px dashed #a6b5c1;
+}
+.deadline span {
+  position: absolute;
+  background: var(--panel);
+  left: 0;
+  top: -9px;
+  padding-right: 8px;
+  font: 13px Mono;
+  color: #dbe3ed;
+}
+.cycleBar {
+  position: relative;
+  width: 10%;
+  background: linear-gradient(#57d9b9, #307e70);
+  border-radius: 5px 5px 0 0;
+  color: #c8d5df;
+}
+.cycleBar.missed {
+  background: linear-gradient(var(--red), #a74d44);
+  color: var(--red);
+}
+.cycleBar b,
+.cycleBar > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 13px Mono;
+}
+.cycleBar b {
+  bottom: calc(100% + 5px);
+}
+.cycleBar > span {
+  top: calc(100% + 7px);
+}
+#lateNote {
+  border-left: 2px solid var(--red);
+  padding-left: 14px;
+}
+#lateNote strong {
+  color: var(--red);
+}
+.takeaway {
+  margin-top: 32px;
+  border-top: 1px solid #304047;
+  padding-top: 20px;
+}
+.takeaway strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 17px;
+  font-weight: 550;
+}
+#stateStrip {
+  display: flex;
+  height: 40px;
+  gap: 3px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 25px 0 12px;
+}
+.stateEntry {
+  padding: 6px 0;
+  gap: 12px;
+}
+.stateEntry:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--stateColor);
+  border-radius: 2px;
+}
+.stateEntry b {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--stateColor);
+}
+#rawEvents {
+  align-self: start;
+  margin-top: 20px;
+}
+#runCompare {
+  margin: 18px 0 4px;
+}
+.testRow {
+  margin-bottom: 10px;
+}
+.testRow .rowLabel {
+  font-size: 16px;
+}
+.testRow .rowLabel span {
+  color: var(--resultColor);
+  font-size: 14px;
+}
+.peakBar {
+  height: 19px;
+  border-radius: 4px;
+  background: #262c35;
+  margin: 10px 0 6px;
+  position: relative;
+}
+.peakBar div {
+  height: 100%;
+  background: var(--resultColor);
+  border-radius: 4px;
+}
+.peakBar i {
+  position: absolute;
+  height: calc(100% + 10px);
+  top: -5px;
+  width: 2px;
+  background: #fff;
+}
+#limitValue {
+  font: 500 15px Mono;
+  color: var(--mint);
+}
+#testLimit {
+  flex: none;
+  margin: 5px 0 10px;
+  width: 100%;
+  height: 15px;
+}
+.rangeEnds {
+  font-size: 12px;
+  color: var(--muted);
+}
+#valueResult {
+  margin: 13px 0 22px;
+  justify-content: start;
+  gap: 4px 18px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+#dollars {
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  font-size: clamp(32px, 3.6vw, 54px);
+  color: var(--mint);
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+#hours {
+  font-size: 17px;
+}
+#estimates label {
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  gap: 12px;
+  font-size: 15px;
+}
+#estimates input {
+  width: 110px;
+  font: 15px Mono;
+}
+#estimates input:invalid {
+  border-color: var(--red);
+}
+#tour #assumptions {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #abb7c7;
+  margin-top: 16px;
+}
+@media (min-width: 741px) and (max-height: 780px) {
+  .tourNav {
+    margin: 23px 0 17px;
+  }
+  .tourEnd {
+    margin: 13px 0 9px;
+  }
+  .tourFoot {
+    padding: 13px 24px;
+  }
+  .tourIntro,
+  .tourDetail {
+    padding-block: 28px;
+  }
+  .rooftop {
+    padding-bottom: 165px;
+  }
+}
+@media (max-width: 900px) {
+  #startTour span {
+    display: none;
+  }
+  #tour {
+    width: 94%;
+    --space: 24px;
+  }
+  #steps {
+    gap: 3px;
+  }
+  #steps button:not(:last-child)::after {
+    width: 23px;
+    margin: 0 4px;
+  }
+  .rooftop::after {
+    top: auto;
+    height: 43%;
+    background-position: center top;
+    background-size: cover;
+  }
+  .storyStep {
+    min-height: 457px;
+  }
+  .cycleBar b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 740px) {
+  #steps {
+    width: 100%;
+    gap: 0;
+  }
+  #steps button {
+    font-size: 12px;
+    gap: 6px;
+    flex-direction: column;
+  }
+  #steps button:not(:last-child)::after {
+    display: none;
+  }
+  #tour {
+    --space: 21px;
+    width: 92%;
+  }
+  .tourNav {
+    margin: 19px 0;
+    gap: 18px;
+  }
+  .storyStep {
+    grid-template-columns: 1fr;
+  }
+  .tourIntro {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .rooftop {
+    padding-right: 34%;
+    padding-bottom: var(--space);
+  }
+  .rooftop::after {
+    width: 47%;
+    height: 100%;
+    right: 0;
+    left: auto;
+    background-size: cover;
+    background-position: 50% center;
+    mask-image: linear-gradient(90deg, transparent, black 55%);
+  }
+  #tour h1 {
+    font-size: 31px;
+    margin: 10px 0;
+    line-height: 1.06;
+  }
+  #tour h1 br {
+    display: none;
+  }
+
+  #tour h2 {
+    font-size: 22px;
+    margin: 8px 0;
+  }
+  #tour p,
+  #tour .takeaway p,
+  #tour .tourDetail p {
+    font-size: 14px;
+  }
+  #tour .tourTag {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .tourFoot {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  #tour button {
+    font-size: 13px;
+  }
+  .takeaway {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+  #tourHint {
+    display: none;
+  }
+  .tourEnd {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  #cyclesPlot {
+    height: 110px;
+    margin: 27px 0 38px;
+    gap: 5px;
+    padding-left: 36px;
+  }
+  .deadline span {
+    font-size: 11px;
+  }
+  #narrate {
+    min-width: 119px;
+  }
+}
+@media (max-width: 540px) {
+  .nav #import span {
+    display: none;
+  }
+  #tourTools #skipTour {
+    font-size: 12px;
+  }
+  #tour {
+    --space: 18px;
+  }
+  #steps button {
+    font-size: 11px;
+  }
+  #steps button span {
+    width: 23px;
+    font-size: 11px;
+  }
+  .tourNav {
+    gap: 12px;
+  }
+  #tour #narrate {
+    flex: none;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .rooftop {
+    padding-right: var(--space);
+  }
+  .rooftop::after {
+    width: 36%;
+    height: 132px;
+    mask-image: radial-gradient(ellipse at right, black, transparent 74%);
+    top: 0;
+    bottom: auto;
+  }
+  #tour .rooftop h1 {
+    max-width: 77%;
+  }
+  #tour h1 {
+    font-size: 28px;
+  }
+  #tour h1 br {
+    display: block;
+  }
+  #runCompare {
+    margin: 17px 0 8px;
+  }
+  .tourFoot {
+    padding: 12px 10px;
+  }
+  #prevStep {
+    padding: 0 5px;
+  }
+  #nextStep {
+    min-height: 40px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  #tour #assumptions {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  #estimates label {
+    font-size: 14px;
+  }
+  #valueResult {
+    margin: 8px 0 16px;
+  }
+  #estimates input {
+    width: 92px;
+  }
+}
+@media (max-width: 370px) {
+  #steps button span {
+    display: none;
+  }
+  #steps button {
+    font-size: 10px;
+  }
+  #tour .tourTag {
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+  #tour .rooftop h1 {
+    max-width: 90%;
+  }
+  .cycleBar b {
+    font-size: 10px;
+  }
+  #cyclesPlot {
+    padding-left: 27px;
+  }
+  #tour #narrate {
+    font-size: 11px;
+    padding: 0 4px;
+  }
+  #tour #narrate svg {
+    width: 13px;
+  }
+}
+
+#narrate.listening {
+  position: relative;
+  overflow: hidden;
+}
+#narrate.listening::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--mint);
+  width: var(--progress, 0%);
+}
+#spoken {
+  margin: 12px auto 0;
+  text-align: center;
+  max-width: 64ch;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+@media (max-width: 740px), (max-height: 706px) {
+  #tour {
+    display: flex;
+    flex-direction: column;
+  }
+  .tourNav {
+    order: -2;
+  }
+  #spoken {
+    order: -1;
+    align-self: stretch;
+    min-height: 3em;
+    margin: 0 auto 10px;
+    font-size: 14px;
+  }
+}

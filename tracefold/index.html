@@ -6,11 +6,12 @@
     <meta name="color-scheme" content="dark" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <link rel="icon" href="data:," />
     <title>Tracefold · Building controls analyzer</title>
     <link rel="stylesheet" href="src/style.css" />
+    <link rel="stylesheet" href="src/tour.css" />
   </head>
   <body>
     <header>
@@ -21,14 +22,179 @@
           >Tracefold
         </div>
         <span class="edition">QNX 8.0</span>
-        <div class="tools">
+        <div class="tools" id="tourTools">
+          <button id="skipTour">Open analyzer <span data-icon="exit"></span></button>
+        </div>
+        <div class="tools" id="analyzerTools" hidden>
+          <button id="startTour" data-icon="play" aria-label="Guided demo" title="Guided demo">
+            <span>Guided demo</span>
+          </button>
           <button id="guide" class="quiet" data-icon="book"><span>Capture guide</span></button>
           <button id="export" data-icon="download"><span>Export report</span></button>
           <button id="import" class="solid" data-icon="upload"><span>Import trace</span></button>
         </div>
       </div>
     </header>
-    <main class="wrap">
+    <main class="wrap" id="tour" aria-label="Guided demo">
+      <div class="tourNav">
+        <nav aria-label="Demo steps" id="steps">
+          <button><span>1</span> Incident</button>
+          <button><span>2</span> Diagnosis</button>
+          <button><span>3</span> Retest</button>
+          <button><span>4</span> Impact</button>
+        </nav>
+        <button id="narrate" title="Play the narrated demo from this step"></button>
+      </div>
+      <div class="panel" id="tourBody">
+        <section class="storyStep" aria-label="Incident">
+          <div class="tourIntro rooftop">
+            <div class="tourTag" data-icon="building">Building controls &nbsp; / &nbsp; QNX 8.0</div>
+            <h1 tabindex="-1">Why did the fan <br />update run late?</h1>
+            <p>
+              You're commissioning an office building. Tracefold shows the firmware team where the fan
+              controller lost time.
+            </p>
+          </div>
+          <div class="tourDetail">
+            <div class="tourTag" data-icon="flask">Synthetic trace</div>
+            <h2>Air handler 01</h2>
+            <p>Each bar shows one control cycle. The software has 5 milliseconds to finish each update.</p>
+            <div id="cyclesPlot" role="img"></div>
+            <p id="lateNote"></p>
+          </div>
+        </section>
+        <section class="storyStep" aria-label="Diagnosis" hidden>
+          <div class="tourIntro">
+            <div class="tourTag" data-icon="pulse">Cycle 4 &nbsp; / &nbsp; Synthetic trace</div>
+            <h1 tabindex="-1">Where did the <br />time go?</h1>
+            <p>
+              The fan controller asked for a pressure reading. The service accepted the request, then the
+              controller waited for its reply.
+            </p>
+            <div class="takeaway">
+              <strong>What to check next</strong>
+              <p>
+                Check the service between <code>MsgReceive</code> and <code>MsgReply</code>. The trace shows
+                the wait. You still need to verify its cause.
+              </p>
+            </div>
+          </div>
+          <div class="tourDetail">
+            <div class="tourTag" data-icon="thread">fan_ctrl &nbsp; / &nbsp; 16394:1</div>
+            <h2 id="waitTitle"></h2>
+            <p id="waitExplanation"></p>
+            <div id="stateStrip" aria-hidden="true"></div>
+            <div id="stateKey"></div>
+            <button id="rawEvents" data-icon="code">View trace evidence</button>
+          </div>
+        </section>
+        <section class="storyStep" aria-label="Retest" hidden>
+          <div class="tourIntro">
+            <div class="tourTag" data-icon="compare">Retest &nbsp; / &nbsp; Synthetic traces</div>
+            <h1 tabindex="-1">Would the revised <br />run pass?</h1>
+            <p>
+              Apply the same deadline to both runs. See if shorter waits bring the fan controller back within
+              budget.
+            </p>
+            <div class="takeaway">
+              <strong>Try a stricter deadline</strong>
+              <p>Drag the limit down to 2.5 ms. The count changes as you move it. Both traces stay intact.</p>
+            </div>
+          </div>
+          <div class="tourDetail">
+            <div class="tourTag" data-icon="clock">Longest cycle in each run</div>
+            <h2 id="testVerdict" aria-live="polite"></h2>
+            <div id="runCompare"></div>
+            <div class="rowLabel">
+              <label for="testLimit"
+                >Cycle limit &nbsp; <output id="limitValue" for="testLimit"></output></label
+              ><button class="quiet" id="resetLimit" data-icon="loop">Reset</button>
+            </div>
+            <input type="range" id="testLimit" min="2" max="8" step=".1" value="5" />
+            <div class="rangeEnds mono"><span>2 ms</span><span>8 ms</span></div>
+          </div>
+        </section>
+        <section class="storyStep" aria-label="Business impact" hidden>
+          <div class="tourIntro">
+            <div class="tourTag" data-icon="building">Business impact &nbsp; / &nbsp; Scenario</div>
+            <h1 tabindex="-1">What is faster <br />diagnosis worth?</h1>
+            <p>
+              Give the firmware team the exact wait and trace lines with the first report. That could cut time
+              spent recreating the issue or arranging a return visit.
+            </p>
+            <div class="takeaway">
+              <strong>How to test the business case</strong>
+              <p>
+                Track engineering time from report to first testable hypothesis. Compare similar cases with
+                and without Tracefold.
+              </p>
+            </div>
+          </div>
+          <div class="tourDetail">
+            <div class="rowLabel">
+              <div class="tourTag">Annual engineering capacity</div>
+              <button class="quiet" id="resetCost" data-icon="loop">Reset</button>
+            </div>
+            <div id="valueResult" aria-live="polite">
+              <strong id="dollars"></strong><span id="hours"></span>
+            </div>
+            <div id="estimates">
+              <label
+                >Investigations per month<input
+                  id="cases"
+                  type="number"
+                  min="0"
+                  max="10000"
+                  value="8"
+                  required
+              /></label>
+              <label
+                >Minutes saved per case<input
+                  id="minutes"
+                  type="number"
+                  min="0"
+                  max="10000"
+                  step="any"
+                  value="45"
+                  required
+              /></label>
+              <label
+                >Hourly cost (USD)<input
+                  id="rate"
+                  type="number"
+                  min="0"
+                  max="10000"
+                  step="any"
+                  value="100"
+                  required
+              /></label>
+            </div>
+            <p id="assumptions">
+              Edit these example assumptions. The estimate values staff time before adoption costs. Actual
+              savings haven’t been measured.
+            </p>
+          </div>
+        </section>
+        <div class="tourFoot">
+          <button id="prevStep" class="quiet" data-icon="back">Back</button>
+          <span id="tourHint"></span>
+          <button id="nextStep" class="solid"></button>
+        </div>
+      </div>
+      <div id="spoken" hidden></div>
+      <div class="tourEnd">
+        <span data-icon="shield">Runs locally · No uploads</span>
+        <span id="tourStatus" role="status"></span>
+      </div>
+      <audio id="tourVoice" preload="none"></audio>
+      <template id="recordings">
+        <source src="assets/tour/0.mp3" />
+        <source src="assets/tour/1.mp3" />
+        <source src="assets/tour/2.mp3" />
+        <source src="assets/tour/3.mp3" />
+      </template>
+    </main>
+    <main class="wrap" id="analyzer" hidden>
       <section class="hero">
         <div class="intro">
           <div class="eyebrow">
@@ -111,5 +277,6 @@
     <script src="src/trace.js"></script>
     <script src="src/samples.js"></script>
     <script src="src/app.js"></script>
+    <script src="src/tour.js"></script>
   </body>
 </html>

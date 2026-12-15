@@ -1,6 +1,11 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 const glyph = {
+  play: 'M6 4l13 8-13 8z',
+  pause: 'M8 5v14m8-14v14',
+  back: 'M20 12H4m7-7-7 7 7 7',
+  next: 'M4 12h16m-7-7 7 7-7 7',
+  exit: 'M5 19 19 5H6m13 0v13',
   upload: 'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
   download: 'M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
@@ -426,7 +431,7 @@ $('pan').querySelector('input').oninput = (e) => {
   draw();
 };
 window.onkeydown = (e) => {
-  if ($('dialog').open || e.ctrlKey || e.metaKey || e.target.matches('input')) return;
+  if ($('analyzer').hidden || $('dialog').open || e.ctrlKey || e.metaKey || e.target.matches('input')) return;
   const id = { '+': 'in', '=': 'in', '-': 'out', 0: 'fit' }[e.key];
   if (id) $(id).click();
 };
@@ -599,17 +604,17 @@ function inspector() {
     'View trace evidence</button>';
   $('source').onclick = () => evidence(s || cy);
 }
-function evidence(s) {
-  const lane = trace.lanes[s.key];
+function evidence(s, data = trace) {
+  const lane = data.lanes[s.key];
   const rows = tf
-    .overlap(trace, s)
+    .overlap(data, s)
     .slice(0, 5)
     .map(
       (o) =>
         '<tr><td class="mono">' +
-        esc(trace.lanes[o.key].name) +
+        esc(data.lanes[o.key].name) +
         '</td><td>' +
-        trace.lanes[o.key].id +
+        data.lanes[o.key].id +
         '</td><td>' +
         fmt(o.us) +
         '</td></tr>',
@@ -629,7 +634,7 @@ function evidence(s) {
       fmt(s.us) +
       '</p>' +
       [s.line, s.endLine]
-        .map((line) => '<h3>Line ' + line + '</h3><pre>' + esc(trace.lines[line - 1]) + '</pre>')
+        .map((line) => '<h3>Line ' + line + '</h3><pre>' + esc(data.lines[line - 1]) + '</pre>')
         .join('') +
       '<h3>Running in the same window</h3><p>Overlap alone cannot identify a server or lock owner.</p>' +
       (rows

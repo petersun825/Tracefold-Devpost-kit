@@ -13,8 +13,66 @@ with sync_playwright() as pw:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
+    requests = []
+    page.on("request",lambda req: requests.append(req.url) if req.url.startswith(("http:", "https:")) else None)
     page.goto(url)
+    page.context.set_offline(True)
     page.evaluate("document.fonts.ready")
+    assert page.is_visible("#tour") and not page.is_visible("#analyzer")
+    assert page.locator("#cyclesPlot .cycleBar").count() == 7
+    assert "1.83 ms" in page.inner_text("#lateNote")
+    def wait_until(predicate):
+        # Poll from Playwright so the page never needs unsafe-eval.
+        for _ in range(100):
+            if page.evaluate(predicate):
+                return
+            page.wait_for_timeout(50)
+        raise AssertionError(predicate)
+
+    page.click("#narrate")
+    wait_until("tourVoice.currentTime > 0")
+    assert "Tracefold" in page.inner_text("#spoken")
+    page.click("#narrate")
+    assert page.is_hidden("#spoken")
+    assert page.evaluate("tourVoice.paused")
+    page.click("#narrate")
+    # Seek near the end of each real audio track to exercise automatic progression.
+    for step in range(4):
+        wait_until("() => !tourVoice.paused && tourVoice.currentTime > 0 && tourVoice.readyState>=2")
+        page.evaluate("tourVoice.currentTime=tourVoice.duration-.12")
+        if step < 3:
+            page.wait_for_selector(f".storyStep:nth-child({step+2}):visible")
+    page.wait_for_selector('#narrate:has-text("Replay")')
+    page.click("#narrate")
+    wait_until("!tourVoice.paused && tourVoice.currentTime > 0")
+    page.click("#nextStep")
+    assert page.evaluate("tourVoice.paused")
+    assert "71%" in page.inner_text("#waitExplanation")
+    page.click("#rawEvents")
+    assert "THREPLY" in page.inner_text("#content") and "Line 161" in page.inner_text("#content")
+    page.click("#close")
+    page.click("#nextStep")
+    assert "0 of 8 late" in page.inner_text("#runCompare")
+    page.fill("#testLimit", "2.5")
+    assert "Both runs miss" in page.inner_text("#testVerdict")
+    page.fill("#testLimit", "7")
+    assert "Both runs pass" in page.inner_text("#testVerdict")
+    page.click("#resetLimit")
+    assert "5.00 ms" in page.inner_text("#limitValue")
+    page.click("#nextStep")
+    assert page.inner_text("#dollars") == "$7,200" and "72 hours" in page.inner_text("#hours")
+    page.fill("#minutes","30")
+    assert page.inner_text("#dollars") == "$4,800"
+    page.fill("#rate","0")
+    assert page.inner_text("#dollars") == "$0"
+    page.fill("#cases","-1")
+    assert page.inner_text("#dollars") == "—"
+    page.click("#resetCost")
+    assert page.inner_text("#dollars") == "$7,200"
+    page.click("#prevStep")
+    page.keyboard.press("ArrowRight")
+    page.click("#nextStep")
+    assert page.is_visible("#analyzer")
     assert "6.83" in page.inner_text("#metrics")
     assert page.locator(".track").count() == 8
     page.click("#cycles")
@@ -46,6 +104,12 @@ with sync_playwright() as pw:
     page.fill("#limit", "7")
     page.click("#limits .solid")
     assert page.locator("tr[data-line]").count() == 1
+    # Replaying the example cannot change imported trace settings or selected thread.
+    page.click("#startTour")
+    page.click("#nextStep")
+    page.click("#rawEvents")
+    page.click("#close")
+    page.click("#skipTour")
     page.click("#export")
     with page.expect_download() as dl:
         page.click("#json")
@@ -75,6 +139,14 @@ with sync_playwright() as pw:
         page.wait_for_timeout(120)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), w
         assert page.evaluate("[...document.querySelectorAll('canvas')].every(c=>c.width>0)")
+    page.click("#startTour")
+    for w in [320,375,390,540,600,680,741,768,912,1024,1200,1440,1920]:
+        page.set_viewport_size({"width": w, "height": 844})
+        for i in range(1,5):
+            page.click(f"#steps button:nth-child({i})")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (w,i)
+            assert page.evaluate("tourBody.scrollWidth <= tourBody.clientWidth+1"), (w,i)
+    assert len(requests)==1, requests
     assert not errors, errors
     browser.close()
-    print("Browser checks passed including 11 viewport widths")
+    print("Browser checks passed offline including audio, tour at 13 widths and analyzer at 11 widths")

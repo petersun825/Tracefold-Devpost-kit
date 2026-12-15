@@ -8,7 +8,7 @@ A fan controller asks a service for a pressure reading. The fan update runs late
 
 Tracefold is a **Linux host tool** for the QNX Global Hackathon, Developer Tooling & Host Tools category. The browser and CLI share a single analysis engine. Trace data stays on the host. There are no package dependencies, analytics, API keys or hosted services.
 
-## Try it in one minute
+## Start the guided demo
 
 Open `index.html` in a modern desktop browser. Alternatively, with Node.js 18 or newer, run the following from the repository root.
 
@@ -17,6 +17,22 @@ npm start
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). No install step is necessary. To produce one portable file, run `npm run build` and open `dist/Tracefold.html`. The build also regenerates the text fixtures.
+
+Choose **Play tour** for a 70-second walkthrough with synthesized narration and on-screen captions. You can also use the four step buttons or the left and right arrow keys. The tour opens with a synthetic fan trace. Inspect the late cycle, open its two original events, lower the retest limit to 2.5 ms and edit the estimate in **Impact**.
+
+Select **Open analyzer** or press Escape to exit the tour at any time. To start in the analyzer directly, append `#analyzer` to the URL. **Guided demo** reopens the walkthrough without replacing an imported trace. The standalone build includes its own fonts, graphics, narration and sample data.
+
+![Tracefold interactive commissioning walkthrough](docs/onboarding.png)
+
+## Business impact
+
+A commissioning engineer can hand the firmware team a specific time interval and two trace events with the first report. That could reduce the effort of reproducing faults, and a repeatable build check could help catch a regression before rollout.
+
+The **Impact** screen estimates annual engineering capacity from a team's assumptions. At 8 investigations per month and 45 minutes saved per investigation, the calculation is `8 × 45 ÷ 60 × 12 = 72` hours per year. At a loaded hourly cost of $100, that represents $7,200 of staff time. All three inputs are editable. This scenario excludes travel and adoption costs. No customer savings have been measured.
+
+For a pilot, compare similar tickets with and without the tool. For each, sum the engineering minutes spent from initial report to first testable hypothesis, including capture and handoff. Use the difference in average effort as the time input. Check repeat visits separately and account for setup and training before estimating net value.
+
+## Explore the full analyzer
 
 1. Start with **Air handler 01**. The 5 ms active-cycle limit and 2 ms individual wait budget are illustrative.
 2. Select **Late cycles**, then **Focus**. Cycle 4 took 6.83 ms. Its largest wait was a 4.82 ms REPLY on `fan_ctrl`.
@@ -102,5 +118,7 @@ Each text file is limited to 32 MiB. Shorten busy captures before conversion. Th
 ## References and licensing
 
 [QNX tracelogger](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html) · [traceprinter](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html) · [MsgSend](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/msgsend.html) · [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere)
+
+The guided demo in [src/tour.js](src/tour.js) uses the shared analysis engine on separate synthetic traces. Its editable business estimate uses the three form inputs only. The dashboard and tour screenshots show synthetic data. AI tools assisted implementation, design, documentation, sample generation and media. The four audio files in `assets/tour/` are original scripted narration synthesized locally using Kokoro-82M and the af_heart voice. No model or voice weights are distributed.
 
 Original code and graphics are licensed under [MIT](LICENSE). Bundled Geist and Geist Mono Latin variable fonts come from Fontsource 5.3.1 under the SIL Open Font License. See [Geist](assets/geist-LICENSE.txt) and [Geist Mono](assets/geist-mono-LICENSE.txt). No QNX software or SDK files are bundled.

@@ -14,7 +14,7 @@ In the project root on Linux, run
 npm start
 ```
 
-Open [the local dashboard](http://127.0.0.1:3000). In **Import trace**, select **Air handler 01**. You are looking at an authored 40 ms fixture in QNX traceprinter format. Check that the dashboard says **Synthetic trace**, **4 CPUs**, and **8 threads**.
+Open [the local dashboard](http://127.0.0.1:3000). Choose **Play tour** for the optional 70-second introduction. Select **Open analyzer** to begin the exercise. In **Import trace**, select **Air handler 01**. You are looking at an authored 40 ms fixture in QNX traceprinter format. Check that the dashboard says **Synthetic trace**, **4 CPUs**, and **8 threads**.
 
 Open **Limits**. Choose `fan_ctrl · 16394:1` as the periodic thread and set a cycle limit of 5 ms and a wait budget of 2 ms. Select **Apply limits**.
 
