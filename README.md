@@ -1,10 +1,16 @@
 # Tracefold
 
-Tracefold helps building controls engineers find where a QNX 8.0 controller spent its time during a late update. It runs on a Linux development host. The demo uses synthetic traces and works offline.
+Tracefold is a Linux host tool for teams developing building controls on QNX 8.0. It helps engineers trace a missed deadline back to the thread that waited and the kernel events that show how long it waited.
 
-**[▶ Launch the interactive demo](https://petersun825.github.io/Tracefold-Devpost-kit/)** · [Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer) · [Download the offline demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)
+## [▶ Launch the live demo](https://petersun825.github.io/Tracefold-Devpost-kit/)
 
-Click the preview to open Tracefold in your browser. Choose **Play tour** for a 70-second narrated walkthrough with captions, or explore at your own pace. No installation or account is required.
+Open the demo on GitHub Pages in your browser. No download, account or QNX installation is required.
+
+- **Guided tour** — Choose **Play tour** for a 70-second walkthrough with narration and captions. Investigate a synthetic air handler trace, test a stricter deadline and edit the business impact estimate.
+- **[Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer)** — Skip the tour to inspect a timeline, compare traces or export a report. Imported traces stay in your browser.
+- **[Download the offline demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)** — Run the same demo without an internet connection.
+
+Click the preview to start the demo. The hosted version was tested in WebKit, the browser engine used by Safari.
 
 [![Launch Tracefold and investigate the late supply fan update in cycle 4](tracefold/docs/onboarding.png)](https://petersun825.github.io/Tracefold-Devpost-kit/)
 
@@ -21,7 +27,7 @@ Compare [line 132](tracefold/examples/ahu.txt#L132) with [line 161](tracefold/ex
 
 </details>
 
-Choose **Compare runs** and move the deadline down to 2.5 ms. Then choose **Estimate impact** to explore what faster diagnosis could be worth to your team. **Open analyzer** lets you inspect individual threads, compare traces and export reports. Trace data stays on your machine.
+Choose **Compare runs** and move the deadline down to 2.5 ms. Then choose **Estimate impact** to explore what faster diagnosis could be worth to your team.
 
 <details>
 <summary><strong>Run the demo offline, including in Safari</strong></summary>

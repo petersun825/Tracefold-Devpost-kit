@@ -2,27 +2,33 @@
 
 **Tracefold shows where a QNX 8.0 building controller spent its time when a control cycle ran late.** Drop in a text export from `traceprinter`, pick a periodic thread and follow the longest wait back to its kernel events.
 
-![Tracefold displaying an air handler trace with a 4.82 ms reply wait](docs/dashboard.png)
+**[▶ Launch the live demo](https://petersun825.github.io/Tracefold-Devpost-kit/)** · [Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer) · [Download the offline demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)
+
+[![Open the Tracefold analyzer showing a 4.82 ms reply wait](docs/dashboard.png)](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer)
 
 A fan controller asks a service for a pressure reading. The fan update runs late. Was the controller waiting for a receiver, waiting for a reply or ready to run but off the CPU? Each observation leads to a different investigation.
 
-Tracefold is a **Linux host tool** for the QNX Global Hackathon, Developer Tooling & Host Tools category. The browser and CLI share a single analysis engine. Trace data stays on the host. There are no package dependencies, analytics, API keys or hosted services.
+Tracefold is a **Linux host tool** for the QNX Global Hackathon, Developer Tooling & Host Tools category. The browser and CLI share a single analysis engine. GitHub Pages serves the static demo. The browser analyzes traces locally without uploading them. No API key or backend service is required.
 
 ## Start the guided demo
 
-Open `index.html` in a modern desktop browser. Alternatively, with Node.js 18 or newer, run the following from the repository root.
+[Open Tracefold on GitHub Pages](https://petersun825.github.io/Tracefold-Devpost-kit/) and choose **Play tour**. No download, account or QNX installation is required.
+
+The 70-second walkthrough includes synthesized narration and on-screen captions. You can also use the four step buttons or the left and right arrow keys. The tour opens with a synthetic fan trace. Inspect the late cycle, open its two original events, lower the retest limit to 2.5 ms and edit the estimate in **Impact**.
+
+Select **Open analyzer** or press Escape to exit the tour at any time. To start in the analyzer directly, append `#analyzer` to the URL. **Guided demo** reopens the walkthrough without replacing an imported trace. The standalone build includes its own fonts, graphics, narration and sample data.
+
+[![Launch the interactive commissioning walkthrough](docs/onboarding.png)](https://petersun825.github.io/Tracefold-Devpost-kit/)
+
+## Run locally
+
+Open `index.html` in a modern desktop browser. To use the local server with Node.js 18 or newer, run the following from the `tracefold/` directory containing `package.json`.
 
 ```sh
 npm start
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000). No install step is necessary. To produce one portable file, run `npm run build` and open `dist/Tracefold.html`. The build also regenerates the text fixtures.
-
-Choose **Play tour** for a 70-second walkthrough with synthesized narration and on-screen captions. You can also use the four step buttons or the left and right arrow keys. The tour opens with a synthetic fan trace. Inspect the late cycle, open its two original events, lower the retest limit to 2.5 ms and edit the estimate in **Impact**.
-
-Select **Open analyzer** or press Escape to exit the tour at any time. To start in the analyzer directly, append `#analyzer` to the URL. **Guided demo** reopens the walkthrough without replacing an imported trace. The standalone build includes its own fonts, graphics, narration and sample data.
-
-![Tracefold interactive commissioning walkthrough](docs/onboarding.png)
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). No package installation is necessary. To produce one portable file, run `npm run build` and open `dist/Tracefold.html`. The build also regenerates the text fixtures.
 
 ## Business impact
 
