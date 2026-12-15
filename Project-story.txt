@@ -1,43 +1,51 @@
 ## Inspiration
 
-I wanted to see what happens in the milliseconds before a building adjusts its airflow. So I started with a supply fan.
+Imagine commissioning an office building. The supply fan controller misses an update deadline during a test. The controls engineer saw it happen on site. The firmware engineer, back at the office, needs to know which part of the software to investigate. Can they make progress before someone has to repeat the test?
 
-In the demo, the fan controller asks a service for a duct pressure reading. It has 5 ms to finish its work, but one cycle takes 6.83 ms. Should the engineer investigate the CPU, the message queue, or the service that supplies the reading?
+That handoff is why I built **Tracefold**. I wanted the first bug report to give both engineers a place to start.
 
 ## What it does
 
-**Tracefold** turns QNX 8.0 kernel events into an interactive timeline on a Linux laptop. Building controls engineers can see when each thread ran, when it waited, and which waits exceeded their budget.
+Tracefold is a Linux host tool for teams developing building controls on QNX 8.0. It turns a kernel trace into a timeline of when each thread ran and when it waited.
 
-In the synthetic air handler demo, selecting **Cycle 4** reveals that the fan controller spent **4.82 ms waiting for a reply**. That's about 71% of the entire cycle. The inspector links that number to two lines in the original trace.
+The guided demo starts with a synthetic air handler. Cycle 4 takes **6.83 ms** against a **5 ms** deadline. The fan controller spends **4.82 ms**, about 71% of the cycle, waiting for a pressure reading after a service has accepted its request. Two lines in the trace show the start and end of that wait.
 
-Engineers can compare another run against the same limits, export the evidence for a bug report, or run the check automatically with each build. The trace stays on the engineer's machine.
+An engineer can attach those lines to a ticket, compare another run under the same deadline and check future builds from the command line.
+
+The equipment guide helps the engineer decide where to record a trace. It lists 14 configurations across five manufacturers and distinguishes a unit controller from a separate gateway. A QNX gateway can show what happened to a request on that gateway. Its trace cannot explain what happened inside a remote controller. The guide links to manufacturer documentation and flags unknown operating systems. No physical units have been verified.
+
+**Business impact**
+
+For a building controls contractor, the immediate opportunity is to spend fewer engineering hours recreating intermittent faults during commissioning. For a controller manufacturer, running the same check on the bench could catch a regression before it reaches multiple sites. Avoiding even one repeat visit would also spare travel and coordination time.
+
+The demo includes an editable estimate. If a team investigates **8 cases a month** and saves **45 minutes per case**, it frees **72 engineering hours a year**. At a loaded cost of **$100 per hour**, that time is worth **$7,200 a year**. These are illustrative assumptions. The estimate excludes travel and adoption costs. We have no measured customer savings yet.
 
 ## How we built it
 
-The browser interface and the Node.js command-line tool share a JavaScript analysis engine. It reads QNX `traceprinter` output, groups events by process and thread, and converts 64-bit cycle counts into elapsed time. For threads that sleep once per iteration, the tool measures each cycle from wake-up to the next sleep, including any time spent waiting.
+The QNX 8.0 microkernel schedules threads and passes messages between processes. Its instrumentation can record when a thread starts waiting and when it next runs. The browser and Node.js command-line tool share an analysis engine in `tracefold/src/trace.js`. It reads QNX `traceprinter` text, groups events by process and thread, and converts 64-bit cycle counts to elapsed time. For threads that sleep once per iteration, it measures each active cycle from wake-up to the next sleep.
 
-The parser and timing checks live in `src/trace.js`. To verify the 4.82 ms wait, open `examples/ahu.txt` and compare lines 132 and 161. The same thread moves from `THREPLY` to `THRUNNING`.
+The standalone HTML file bundles the analyzer, sample traces, artwork and optional narration. You can open it offline and follow the four steps without an account or a QNX installation. Trace data stays on the host.
 
-I used AI tools to help design and implement Tracefold, generate test data, write documentation and produce the narrated trailer.
+I used AI assistance for design, implementation, test data, documentation, artwork and synthesized narration.
 
 ## Challenges we ran into
 
-One test caught two simulated threads running on the same CPU for 10 microseconds. The timeline looked plausible, but the schedule was impossible. The corrected schedule now passes a check that runs against every sample.
+An early test caught two simulated threads running on the same CPU for 10 microseconds. The timeline looked plausible. The schedule was impossible. Every sample now goes through a check for overlapping CPU assignments.
 
-A more subtle problem was deciding what the evidence could support. Seeing another thread run during a delay doesn't prove it caused the delay. The inspector shows which threads were active without guessing which one handled the request.
+The other challenge was deciding how much a trace can tell us. A thread running during the delay may have nothing to do with the request. Tracefold shows the overlap and leaves identification of the service to further investigation.
 
 ## Accomplishments that we're proud of
 
-I can click a late cycle in the browser, then run the same check in the terminal to catch a regression in a future build. In the revised synthetic example, the longest fan cycle is **2.85 ms**, and all eight observed cycles finish within the 5 ms limit.
+Anyone can verify the 4.82 ms wait in `tracefold/examples/ahu.txt` at lines 132 and 161. In the revised synthetic run, the longest cycle is **2.85 ms** and **all eight cycles** meet the 5 ms limit. Move the deadline to 2.5 ms in the demo and both runs miss it.
 
-All 14 automated checks passed on Linux. Browser tests also covered 11 screen widths.
+All 14 automated checks passed on Linux. The browser tests also exercised offline playback, trace import, comparison and report export.
 
 ## What we learned
 
-The distinction between two QNX thread states changed the debugging question. In `SEND`, the client is waiting for someone to receive its request. In `REPLY`, the request has already arrived. For the fan controller, the next step is to measure what the service does between `MsgReceive()` and `MsgReply()`.
+A single QNX state changes the next debugging question. In `SEND`, a client is waiting for a receiver. In `REPLY`, the receiver already has the request. For this fan controller, the next experiment is to time the work between `MsgReceive()` and `MsgReply()`.
 
 ## What's next for Tracefold
 
-I'd like to run the included C workload, `qnx/reply_lab.c`, on a QNX 8.0 target and compare its slow and fast modes. The demo uses synthetic traces. The target workload and live trace decoding with the QNX SDK remain untested.
+First, run the included C workload on a QNX 8.0 target and validate the capture and decoding workflow with QNX SDP 8.0. The current demo uses synthetic traces. The target workload and live SDK decoding remain unverified.
 
-After that, I plan to add communication events to identify the service on the other end of a request and support controllers that wake on QNX pulses.
+Then pilot Tracefold with a commissioning team. For comparable incidents, record total engineering minutes from the first report to the first testable hypothesis, with and without Tracefold. Include capture time, track repeat visits separately and replace the example estimate with observed results.

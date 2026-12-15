@@ -1,88 +1,116 @@
 1
-00:00:00,100 --> 00:00:02,720
+00:00:00,155 --> 00:00:02,522
 This fan controller had 5 milliseconds.
 
 2
-00:00:02,730 --> 00:00:04,530
+00:00:02,584 --> 00:00:04,146
 It took 6.83.
 
 3
-00:00:04,540 --> 00:00:05,970
+00:00:04,208 --> 00:00:05,457
 Where did the time go?
 
 4
-00:00:06,178 --> 00:00:07,548
-Meet Tracefold.
+00:00:05,863 --> 00:00:09,005
+Tracefold helps building
+engineers answer that question.
 
 5
-00:00:07,558 --> 00:00:10,278
-It turns QNX 8 kernel events
+00:00:09,405 --> 00:00:12,912
+On a Linux laptop, open the
+synthetic air handler trace.
 
 6
-00:00:10,288 --> 00:00:12,968
-into a timeline for building
-controls engineers.
+00:00:12,974 --> 00:00:16,241
+Seven updates. Only cycle
+4 missed its deadline.
 
 7
-00:00:13,225 --> 00:00:15,855
-On Linux, import a traceprinter file.
+00:00:16,655 --> 00:00:19,022
+The fan controller asked
+for a pressure reading.
 
 8
-00:00:15,875 --> 00:00:19,815
-Here, we’re using a synthetic trace
-from a simulated air handler.
+00:00:19,084 --> 00:00:22,356
+It spent 4.82 milliseconds
+waiting for a reply.
 
 9
-00:00:20,096 --> 00:00:22,206
-Pick the late cycle and zoom in.
+00:00:22,418 --> 00:00:24,415
+That’s 71% of the cycle.
 
 10
-00:00:22,226 --> 00:00:25,566
-One reply wait took 4.82 milliseconds.
+00:00:24,822 --> 00:00:25,869
+How can we tell?
 
 11
-00:00:25,837 --> 00:00:28,717
-That’s 71% of the entire cycle.
+00:00:25,931 --> 00:00:30,035
+The QNX 8.0 microkernel decides
+which thread runs next.
 
 12
-00:00:28,727 --> 00:00:30,957
-And we can see the two events
-that prove it.
+00:00:30,097 --> 00:00:32,964
+It also passes messages
+between processes.
 
 13
-00:00:31,166 --> 00:00:33,296
-The server already had the request.
+00:00:33,363 --> 00:00:36,465
+In the analyzer, select
+Late cycles, then Focus.
 
 14
-00:00:33,306 --> 00:00:36,216
-So, what was it doing
-before it sent the reply?
+00:00:36,527 --> 00:00:38,967
+The timeline shows that
+wait on the fan thread.
 
 15
-00:00:36,426 --> 00:00:38,266
-Compare the revised example.
+00:00:39,363 --> 00:00:44,086
+Open the original events.
+Line 132 marks the start of the wait.
 
 16
-00:00:38,276 --> 00:00:42,036
-The longest cycle takes
-just 2.85 milliseconds.
+00:00:44,148 --> 00:00:47,591
+On line 161, the same thread runs again.
 
 17
-00:00:42,056 --> 00:00:43,836
-All eight finish on time.
+00:00:47,988 --> 00:00:49,657
+Could you do this on your building?
 
 18
-00:00:44,058 --> 00:00:46,088
-Share the evidence in a bug report,
+00:00:49,719 --> 00:00:54,335
+The equipment guide covers 14
+configurations from five manufacturers.
 
 19
-00:00:46,098 --> 00:00:48,468
-or run the same check with every build.
+00:00:54,397 --> 00:00:58,566
+Check the controller’s operating system
+before you try to import a trace.
 
 20
-00:00:48,687 --> 00:00:49,707
-Tracefold.
+00:00:58,988 --> 00:01:01,941
+Suppose a separate gateway runs QNX 8.0.
 
 21
-00:00:49,717 --> 00:00:52,097
-Find the wait behind a late update.
+00:01:02,003 --> 00:01:04,289
+Its trace can show a
+delay on the gateway.
+
+22
+00:01:04,351 --> 00:01:07,026
+It can’t see inside the air
+handler’s own controller.
+
+23
+00:01:07,447 --> 00:01:11,338
+Compare two synthetic runs
+at the same 5 ms limit.
+
+24
+00:01:11,400 --> 00:01:14,693
+In the revised example,
+all eight updates finish on time.
+
+25
+00:01:15,113 --> 00:01:18,044
+Tracefold. Find the wait
+behind a late update.

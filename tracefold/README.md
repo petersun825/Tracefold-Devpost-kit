@@ -10,6 +10,10 @@ A fan controller asks a service for a pressure reading. The fan update runs late
 
 Tracefold is a **Linux host tool** for the QNX Global Hackathon, Developer Tooling & Host Tools category. The browser and CLI share a single analysis engine. GitHub Pages serves the static demo. The browser analyzes traces locally without uploading them. No API key or backend service is required.
 
+## Watch the demonstration
+
+[Watch the 2:17 walkthrough](https://petersun825.github.io/Tracefold-Devpost-kit/watch/) or [play the 1:19 trailer](https://petersun825.github.io/Tracefold-Devpost-kit/watch/?cut=trailer). Both include English captions. In the walkthrough, use the chapter list to jump to the QNX microkernel, inspect the two original thread events, check a hypothetical gateway or review the host import steps. The recording uses synthetic data. The optional target capture and live SDK decoding remain unverified.
+
 ## Start the guided demo
 
 [Open Tracefold on GitHub Pages](https://petersun825.github.io/Tracefold-Devpost-kit/) and choose **Play tour**. No download, account or QNX installation is required.

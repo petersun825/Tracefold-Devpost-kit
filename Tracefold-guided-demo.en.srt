@@ -1,0 +1,201 @@
+1
+00:00:00,155 --> 00:00:02,522
+This fan controller had 5 milliseconds.
+
+2
+00:00:02,584 --> 00:00:04,146
+It took 6.83.
+
+3
+00:00:04,208 --> 00:00:05,457
+Where did the time go?
+
+4
+00:00:05,863 --> 00:00:09,005
+Tracefold helps building
+engineers answer that question.
+
+5
+00:00:09,405 --> 00:00:12,912
+On a Linux laptop, open the
+synthetic air handler trace.
+
+6
+00:00:12,974 --> 00:00:16,241
+Seven updates. Only cycle
+4 missed its deadline.
+
+7
+00:00:16,655 --> 00:00:19,022
+The fan controller asked
+for a pressure reading.
+
+8
+00:00:19,084 --> 00:00:22,356
+It spent 4.82 milliseconds
+waiting for a reply.
+
+9
+00:00:22,418 --> 00:00:24,415
+That’s 71% of the cycle.
+
+10
+00:00:24,822 --> 00:00:25,869
+How can we tell?
+
+11
+00:00:25,931 --> 00:00:30,035
+The QNX 8.0 microkernel decides
+which thread runs next.
+
+12
+00:00:30,097 --> 00:00:32,964
+It also passes messages
+between processes.
+
+13
+00:00:33,363 --> 00:00:37,455
+When the service accepts the request,
+the fan thread enters the REPLY state.
+
+14
+00:00:37,517 --> 00:00:40,425
+While it waits, another
+thread can use the processor.
+
+15
+00:00:40,822 --> 00:00:43,923
+In the analyzer, select
+Late cycles, then Focus.
+
+16
+00:00:43,985 --> 00:00:46,426
+The timeline shows that
+wait on the fan thread.
+
+17
+00:00:46,822 --> 00:00:51,545
+Open the original events.
+Line 132 marks the start of the wait.
+
+18
+00:00:51,607 --> 00:00:55,050
+On line 161, the same thread runs again.
+
+19
+00:00:55,447 --> 00:00:57,494
+The service already had the request.
+
+20
+00:00:57,556 --> 00:00:59,235
+Now the team knows where to look.
+
+21
+00:00:59,297 --> 00:01:01,344
+What did the service
+do before it answered?
+
+22
+00:01:01,780 --> 00:01:03,448
+Could you do this on your building?
+
+23
+00:01:03,511 --> 00:01:08,127
+The equipment guide covers 14
+configurations from five manufacturers.
+
+24
+00:01:08,189 --> 00:01:12,357
+Check the controller’s operating system
+before you try to import a trace.
+
+25
+00:01:12,780 --> 00:01:15,732
+Suppose a separate gateway runs QNX 8.0.
+
+26
+00:01:15,794 --> 00:01:18,081
+Its trace can show a
+delay on the gateway.
+
+27
+00:01:18,143 --> 00:01:20,818
+It can’t see inside the air
+handler’s own controller.
+
+28
+00:01:21,238 --> 00:01:25,129
+On a QNX test system,
+tracelogger records kernel events.
+
+29
+00:01:25,191 --> 00:01:28,528
+On the host, traceprinter
+converts the recording to text.
+
+30
+00:01:28,590 --> 00:01:31,841
+Import that file here.
+The data stays on your computer.
+
+31
+00:01:32,238 --> 00:01:36,129
+Compare two synthetic runs
+at the same 5 ms limit.
+
+32
+00:01:36,191 --> 00:01:39,485
+In the revised example,
+all eight updates finish on time.
+
+33
+00:01:39,905 --> 00:01:42,751
+Try a stricter limit
+of 2.5 milliseconds.
+
+34
+00:01:42,813 --> 00:01:44,306
+Now both runs miss it.
+
+35
+00:01:44,738 --> 00:01:46,688
+What could faster diagnosis save?
+
+36
+00:01:46,750 --> 00:01:49,916
+Say eight cases a month
+take 45 fewer minutes each.
+
+37
+00:01:49,978 --> 00:01:52,779
+That frees 72 engineering hours a year.
+
+38
+00:01:53,197 --> 00:01:57,429
+At $100 an hour,
+that’s $7,200 in staff time.
+
+39
+00:01:57,491 --> 00:02:01,745
+Change the estimate to 30 minutes,
+and the value falls to $4,800.
+
+40
+00:02:01,807 --> 00:02:05,164
+These are assumptions.
+No customer savings have been measured.
+
+41
+00:02:05,572 --> 00:02:08,033
+Attach the two trace
+events to a bug report.
+
+42
+00:02:08,095 --> 00:02:12,456
+Run the same check with each build to
+catch a regression before a site visit.
+
+43
+00:02:12,863 --> 00:02:15,794
+Tracefold. Find the wait
+behind a late update.

@@ -6,6 +6,10 @@ Tracefold is a Linux host tool for teams developing building controls on QNX 8.0
 
 Open the demo on GitHub Pages in your browser. No download, account or QNX installation is required.
 
+**[Watch the 2:17 walkthrough](https://petersun825.github.io/Tracefold-Devpost-kit/watch/)** · [Watch the 1:19 trailer](https://petersun825.github.io/Tracefold-Devpost-kit/watch/?cut=trailer)
+
+Both videos have English captions. In the walkthrough, jump to **0:24** for the QNX microkernel, **0:46** for the two trace events, **1:01** for the equipment guide or **1:44** for the editable business case.
+
 - **Guided tour** — Choose **Play tour** for a 70-second walkthrough with narration and captions. Investigate a synthetic air handler trace, test a stricter deadline and edit the business impact estimate.
 - **[Equipment guide](https://petersun825.github.io/Tracefold-Devpost-kit/#equipment)** — Browse 14 equipment and controller configurations, check the trace source and see what the kernel does.
 - **[Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer)** — Skip the tour to inspect a timeline, compare traces or export a report. Imported traces stay in your browser.
@@ -14,6 +18,18 @@ Open the demo on GitHub Pages in your browser. No download, account or QNX insta
 Click the preview to start the demo. The hosted version was tested in WebKit, the browser engine used by Safari.
 
 [![Launch Tracefold and investigate the late supply fan update in cycle 4](tracefold/docs/onboarding.png)](https://petersun825.github.io/Tracefold-Devpost-kit/)
+
+<details>
+<summary><strong>Download the videos and subtitles</strong></summary>
+
+| Video | Download | English captions |
+|---|---|---|
+| Walkthrough · 2:17 | [MP4](https://petersun825.github.io/Tracefold-Devpost-kit/Tracefold-guided-demo.mp4) | [SRT](Tracefold-guided-demo.en.srt) |
+| Trailer · 1:19 | [MP4](https://petersun825.github.io/Tracefold-Devpost-kit/Tracefold-trailer.mp4) | [SRT](Tracefold-trailer.en.srt) |
+
+Both videos use the Linux host tool, synthetic traces, synthesized narration and original sound design. The gateway is a hypothetical configuration. The capture guide shows the commands for a QNX target. The file imported in the video is the bundled [air handler example](tracefold/examples/ahu.txt).
+
+</details>
 
 ## Try the investigation
 

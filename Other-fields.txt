@@ -2,26 +2,76 @@ Project name
 Tracefold
 
 Elevator pitch
-Tracefold helps building controls engineers find out why a fan or pump update ran late, down to the exact wait in a QNX 8.0 kernel trace.
+Tracefold helps building controls teams pinpoint late QNX updates, share the exact trace events and catch timing regressions before a site visit.
 
 Category
 Developer Tooling & Host Tools
 
 Built with
-JavaScript, HTML, CSS, Canvas, Node.js, Linux, QNX 8.0, traceprinter, tracelogger, C, Playwright
+JavaScript, HTML, CSS, Canvas, Node.js, Linux, QNX 8.0 traceprinter format, C, Playwright
 
-How to try it
-Open index.html in a current browser or run npm start with Node.js 18+ on Linux. Open the Air handler 01 sample, select Late cycles and click Focus. Choose View trace evidence, then compare with Air handler 01 · revised. The README also covers capture on QNX OS 8.0 and the optional C lab for x86_64 QEMU using QNX SDP 8.0 and qcc.
+Build and run instructions
+Tracefold runs on a Linux host and supports QNX OS 8.0 development. The interactive demo uses synthetic traces. No target hardware, QEMU or SDK is required to run it. The host was tested with Node.js 24 and Chromium.
+
+Open Tracefold.html from the repository root, or visit https://petersun825.github.io/Tracefold-Devpost-kit/. Select Play tour, Equipment guide or Open analyzer. For a local source build, use Node.js 18 or higher and run these commands from the repository root.
+
+cd tracefold
+npm test
+npm run build
+npm start
+
+Visit http://127.0.0.1:3000/ or open tracefold/dist/Tracefold.html. No package installation is required. To check both synthetic traces, run these from the tracefold directory in a second terminal.
+
+node cli.js examples/ahu.txt --loop 16394:1 --check
+node cli.js examples/revised.txt --loop 16394:1 --check
+
+The first command reports a missed deadline and exits 1. The second exits 0.
+
+The optional target lab is designed for QNX OS 8.0 on x86_64 QEMU. With QNX SDP 8.0 activated, make -C qnx invokes qcc -Vgcc_ntox86_64. See tracefold/docs/CODELAB.md. The lab and live SDK decoding remain unverified.
+
+How the project meets the main technology requirement
+Tracefold is a Linux host tool for QNX OS 8.0 developers. The walkthrough uses synthetic traces that follow the QNX traceprinter text format. All timestamps below refer to the 2 minute 17 second walkthrough.
+
+At 00:25 the animation shows how the QNX microkernel schedules threads and handles messages. In tracefold/src/trace.js, read() uses TRACE_CYCLES_PER_SEC and THREAD events to reconstruct thread states. analyze() checks READY, SEND, REPLY and MUTEX waits. cycles() measures wake-to-sleep intervals for periodic workers. The browser and Node.js CLI share that code.
+
+At 00:47 the analyzer opens lines 132 and 161 of tracefold/examples/ahu.txt. The fan_ctrl thread (16394:1) leaves THREPLY and returns to THRUNNING after 4.82 ms. This wait accounts for 71% of a 6.83 ms cycle. At 01:02 the equipment guide in tracefold/src/equipment.js shows how to check which device can supply a trace. A QNX gateway only exposes its own threads. No listed HVAC equipment has been validated with Tracefold.
+
+At 01:21 the capture guide explains how tracelogger records .kev events on an instrumented QNX target and QNX SDP 8.0 traceprinter converts them to readable text. The recording shown being imported is synthetic. tracefold/tools/input.js can invoke an installed decoder. This adapter was tested using a stand-in. The optional tracefold/qnx/reply_lab.c demonstrates MsgSend, MsgReceive and MsgReply and has not been run on a QNX target.
+
+At 02:05 the walkthrough shows report export and command-line checks for future builds.
+
+Public repository
+https://github.com/petersun825/Tracefold-Devpost-kit
+
+Live demo
+https://petersun825.github.io/Tracefold-Devpost-kit/
+
+Equipment guide
+https://petersun825.github.io/Tracefold-Devpost-kit/#equipment
+
+Codelab
+https://github.com/petersun825/Tracefold-Devpost-kit/blob/main/tracefold/docs/CODELAB.md
+
+AI tools used
+OpenAI Codex and image generation assisted with the implementation, testing, examples, artwork, documentation and video production. Kokoro-82M provided synthesized narration.
 
 YouTube title
-Tracefold | Where did the time go? Debugging building controls on QNX 8.0
+Tracefold | From a late fan update to two QNX trace events
 
 YouTube description
-A fan controller has 5 milliseconds to finish its work. One cycle takes 6.83 ms. Tracefold shows exactly where it spent 4.82 ms waiting for a reply.
+A fan update took 6.83 ms against a 5 ms deadline. Follow the 4.82 ms reply wait to the two QNX thread events that show when it started and ended. See how to check your controller, compare two runs and estimate the value of engineering time.
 
-This QNX Global Hackathon entry is a Linux host tool for QNX 8.0 software. Watch the analyzer inspect a synthetic air handler trace, link the delay to its kernel events, and compare a revised run. The example timings are simulated. The trailer uses synthesized narration and original sound design.
+Try Tracefold https://petersun825.github.io/Tracefold-Devpost-kit/
+Explore the equipment guide https://petersun825.github.io/Tracefold-Devpost-kit/#equipment
+Source code https://github.com/petersun825/Tracefold-Devpost-kit
 
-00:00 A late supply fan cycle
-00:13 Importing the sample and finding the wait
-00:25 Reading the QNX events
-00:36 Comparing runs and exporting evidence
+Tracefold runs on a Linux host and analyzes QNX OS 8.0 traceprinter text. The demo uses synthetic traces and a hypothetical gateway. No physical equipment, live QNX target or customer savings have been verified. The video includes synthesized narration and original sound design.
+
+00:00 A late fan update
+00:24 How the QNX microkernel handles messages
+00:40 Finding the two events in the Linux analyzer
+01:01 Checking the equipment and gateway
+01:21 Capture and import workflow
+01:32 Retesting against a stricter limit
+01:44 Estimating the value of engineering time
+02:05 Exporting evidence and checking builds
