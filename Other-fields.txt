@@ -1,0 +1,27 @@
+Project name
+Tracefold
+
+Elevator pitch
+Tracefold helps building controls engineers find out why a fan or pump update ran late, down to the exact wait in a QNX 8.0 kernel trace.
+
+Category
+Developer Tooling & Host Tools
+
+Built with
+JavaScript, HTML, CSS, Canvas, Node.js, Linux, QNX 8.0, traceprinter, tracelogger, C, Playwright
+
+How to try it
+Open index.html in a current browser or run npm start with Node.js 18+ on Linux. Open the Air handler 01 sample, select Late cycles and click Focus. Choose View trace evidence, then compare with Air handler 01 · revised. The README also covers capture on QNX OS 8.0 and the optional C lab for x86_64 QEMU using QNX SDP 8.0 and qcc.
+
+YouTube title
+Tracefold | Where did the time go? Debugging building controls on QNX 8.0
+
+YouTube description
+A fan controller has 5 milliseconds to finish its work. One cycle takes 6.83 ms. Tracefold shows exactly where it spent 4.82 ms waiting for a reply.
+
+This QNX Global Hackathon entry is a Linux host tool for QNX 8.0 software. Watch the analyzer inspect a synthetic air handler trace, link the delay to its kernel events, and compare a revised run. The example timings are simulated. The trailer uses synthesized narration and original sound design.
+
+00:00 A late supply fan cycle
+00:13 Importing the sample and finding the wait
+00:25 Reading the QNX events
+00:36 Comparing runs and exporting evidence

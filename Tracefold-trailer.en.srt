@@ -1,0 +1,88 @@
+1
+00:00:00,100 --> 00:00:02,720
+This fan controller had 5 milliseconds.
+
+2
+00:00:02,730 --> 00:00:04,530
+It took 6.83.
+
+3
+00:00:04,540 --> 00:00:05,970
+Where did the time go?
+
+4
+00:00:06,178 --> 00:00:07,548
+Meet Tracefold.
+
+5
+00:00:07,558 --> 00:00:10,278
+It turns QNX 8 kernel events
+
+6
+00:00:10,288 --> 00:00:12,968
+into a timeline for building
+controls engineers.
+
+7
+00:00:13,225 --> 00:00:15,855
+On Linux, import a traceprinter file.
+
+8
+00:00:15,875 --> 00:00:19,815
+Here, we’re using a synthetic trace
+from a simulated air handler.
+
+9
+00:00:20,096 --> 00:00:22,206
+Pick the late cycle and zoom in.
+
+10
+00:00:22,226 --> 00:00:25,566
+One reply wait took 4.82 milliseconds.
+
+11
+00:00:25,837 --> 00:00:28,717
+That’s 71% of the entire cycle.
+
+12
+00:00:28,727 --> 00:00:30,957
+And we can see the two events
+that prove it.
+
+13
+00:00:31,166 --> 00:00:33,296
+The server already had the request.
+
+14
+00:00:33,306 --> 00:00:36,216
+So, what was it doing
+before it sent the reply?
+
+15
+00:00:36,426 --> 00:00:38,266
+Compare the revised example.
+
+16
+00:00:38,276 --> 00:00:42,036
+The longest cycle takes
+just 2.85 milliseconds.
+
+17
+00:00:42,056 --> 00:00:43,836
+All eight finish on time.
+
+18
+00:00:44,058 --> 00:00:46,088
+Share the evidence in a bug report,
+
+19
+00:00:46,098 --> 00:00:48,468
+or run the same check with every build.
+
+20
+00:00:48,687 --> 00:00:49,707
+Tracefold.
+
+21
+00:00:49,717 --> 00:00:52,097
+Find the wait behind a late update.
