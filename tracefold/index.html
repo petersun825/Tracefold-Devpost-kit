@@ -12,6 +12,7 @@
     <title>Tracefold · Building controls analyzer</title>
     <link rel="stylesheet" href="src/style.css" />
     <link rel="stylesheet" href="src/tour.css" />
+    <link rel="stylesheet" href="src/equipment.css" />
   </head>
   <body>
     <header>
@@ -22,6 +23,14 @@
           >Tracefold
         </div>
         <span class="edition">QNX 8.0</span>
+        <button
+          id="equipmentButton"
+          data-icon="building"
+          aria-label="Equipment guide"
+          title="Equipment guide"
+        >
+          <span>Equipment guide</span>
+        </button>
         <div class="tools" id="tourTools">
           <button id="skipTour">Open analyzer <span data-icon="exit"></span></button>
         </div>
@@ -272,11 +281,115 @@
       </div>
       <div id="content"></div>
     </dialog>
+    <dialog id="equipment" aria-labelledby="equipmentTitle">
+      <div class="toolbar">
+        <h2 id="equipmentTitle" data-icon="building">Equipment guide</h2>
+        <button
+          id="equipmentClose"
+          class="quiet"
+          data-icon="x"
+          aria-label="Close equipment guide"
+          autofocus
+        ></button>
+      </div>
+      <div class="equipmentBody">
+        <h3>Can I trace this air handler?</h3>
+        <p>
+          Tracefold reads QNX 8.0 thread events from a controller or gateway. The demo uses synthetic data. No
+          physical unit has been verified.
+        </p>
+        <details id="modelList">
+          <summary>Browse all manufacturers and models</summary>
+          <p>
+            Choose a configuration to check it. An unknown OS means we have no evidence of QNX on that device.
+          </p>
+          <div id="modelRows"></div>
+        </details>
+        <div class="equipmentGrid">
+          <section aria-labelledby="unitHeading">
+            <h4 id="unitHeading">1 &nbsp; Find your equipment</h4>
+            <label>Manufacturer<select id="maker"></select></label>
+            <label>Unit or controller<select id="unit"></select></label>
+            <div id="unitInfo" aria-live="polite">
+              <strong id="unitName"></strong>
+              <p id="unitNotes"></p>
+              <div id="unitSources"></div>
+            </div>
+          </section>
+          <section aria-labelledby="systemHeading">
+            <h4 id="systemHeading">2 &nbsp; Check the trace source</h4>
+            <div id="deviceType" role="group" aria-label="Device running the code">
+              <button id="controller" aria-pressed="true">Controller</button>
+              <button id="gateway" aria-pressed="false">Separate gateway</button>
+            </div>
+            <label
+              >Operating system<select id="kernel">
+                <option value="unknown">Unknown</option>
+                <option value="qnx">QNX OS 8.0</option>
+                <option value="linux">Linux</option>
+                <option value="other">Other OS or QNX version</option>
+              </select></label
+            >
+            <label id="captureRow"
+              >Available data<select id="captureKind">
+                <option value="none">No trace yet</option>
+                <option value="text">QNX traceprinter text</option>
+                <option value="kev">QNX binary trace (.kev)</option>
+                <option value="trend">BACnet, Modbus or trend logs</option>
+              </select></label
+            >
+            <div id="fitResult" role="status">
+              <strong id="fitHeading"></strong>
+              <p id="fitNote"></p>
+            </div>
+            <button id="equipmentAction" hidden></button>
+          </section>
+        </div>
+        <details id="kernelHelp">
+          <summary>What does the kernel do?</summary>
+          <p>
+            An air handler moves air. Its controller runs software that reads sensors and adjusts the fan. The
+            kernel is the core of that controller’s operating system. The QNX 8.0 microkernel chooses which
+            thread runs on each CPU, handles timers and passes messages between processes. A thread is one
+            stream of work, such as the fan update. A waiting thread can let other work use the CPU.
+          </p>
+          <div class="kernelExample" aria-label="Synthetic fan controller example">
+            <div><code>RUNNING</code>Fan software requests a pressure reading.</div>
+            <div><code>REPLY · 4.82 ms</code>The service has received the request. The fan thread waits.</div>
+            <div><code>RUNNING</code>The fan thread resumes and finishes the update.</div>
+          </div>
+          <p>
+            In the synthetic demo, the wait takes 71% of a 6.83 ms cycle. The trace shows when the thread
+            waited. To find out why, inspect the service between <code>MsgReceive</code> and
+            <code>MsgReply</code>.
+          </p>
+          <p>
+            QNX OS 8.0 ships the instrumented kernel <code>procnto-smp-instr</code>. On an authorized QNX test
+            target, <code>uname -a</code> shows the OS release and <code>tracelogger</code> records kernel
+            events. On the host, <code>traceprinter</code> converts the recording to text for Tracefold. A
+            gateway trace only shows threads on that gateway. It cannot expose a remote controller’s kernel.
+          </p>
+          <a
+            href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >QNX microkernel reference</a
+          >
+          <a
+            href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/trace.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Kernel instrumentation</a
+          >
+        </details>
+      </div>
+    </dialog>
     <div id="tip" hidden></div>
 
     <script src="src/trace.js"></script>
     <script src="src/samples.js"></script>
     <script src="src/app.js"></script>
     <script src="src/tour.js"></script>
+    <script src="src/equipment.js"></script>
   </body>
 </html>

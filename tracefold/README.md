@@ -2,7 +2,7 @@
 
 **Tracefold shows where a QNX 8.0 building controller spent its time when a control cycle ran late.** Drop in a text export from `traceprinter`, pick a periodic thread and follow the longest wait back to its kernel events.
 
-**[▶ Launch the live demo](https://petersun825.github.io/Tracefold-Devpost-kit/)** · [Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer) · [Download the offline demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)
+**[▶ Launch the live demo](https://petersun825.github.io/Tracefold-Devpost-kit/)** · [Equipment guide](https://petersun825.github.io/Tracefold-Devpost-kit/#equipment) · [Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer) · [Download the offline demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)
 
 [![Open the Tracefold analyzer showing a 4.82 ms reply wait](docs/dashboard.png)](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer)
 
@@ -74,6 +74,18 @@ node cli.js examples/ahu.txt --pid 16394 --loop 16394:1 --json > fan.report.json
 | `--check` | Return 1 on a limit violation, 0 on a clean check, 2 for invalid or inconclusive input. Without this flag, valid reports return 0. |
 
 A check needs full cycle timestamps and at least one completed wait in scope. A selected loop also needs at least one complete iteration. Review boundary warnings. A passing check only covers completed intervals in the supplied window.
+
+## Identify the controller and kernel
+
+Open the [Equipment guide](https://petersun825.github.io/Tracefold-Devpost-kit/#equipment) from the tour or analyzer. **Browse all manufacturers and models** compares Carrier, Trane, Daikin Applied, Johnson Controls / YORK and Siemens. The [catalog and decision logic](src/equipment.js) include product references and a separate path for custom controllers. The page works offline. Following manufacturer links requires internet access.
+
+The model describes the equipment. The installed controller determines which operating system runs the control sequence. For example, Carrier documents both TruVu MPC and UC Open XP for the [39MN and 39MW](https://www.carrier.com/us/en/commercial/airside/39m/). The [TruVu MPC manual, page 33](https://brandportal.carrier.com/asset/07215bc4-13b2-4a69-a935-356f79d51d56/39M-34SI.pdf#page=33) specifies Linux startup. That finding applies only to the documented MPC option. The guide leaves the OS unknown for all other entries until you supply installation details. None of the listed hardware has been tested with Tracefold.
+
+1. Identify the device that runs the code you want to measure. Check the board and firmware against the vendor’s documentation. On an authorized QNX test system, `uname -a` reports the release.
+2. Choose **Controller** or **Separate gateway** and supply the verified OS. An instrumented QNX 8.0 gateway can reveal how its own threads respond to a request. It cannot show a remote fan controller’s internal scheduling. BACnet points and Modbus trends contain no QNX thread transitions.
+3. For QNX 8.0, choose the available data. The guide offers capture instructions for missing events, conversion steps for binary recordings, or text import. A successful import only establishes that Tracefold can parse that file.
+
+The [QNX microkernel](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel.html) schedules threads and provides timers and interprocess messaging. QNX OS 8.0 ships [`procnto-smp-instr`](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/procnto.html) with [kernel instrumentation](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/trace.html). In the synthetic fan example the client enters REPLY at 16.40 ms and resumes at 21.22 ms. Its 4.82 ms wait is observable even though the cause of that delay remains unknown.
 
 ## Use QNX 8.0 data
 

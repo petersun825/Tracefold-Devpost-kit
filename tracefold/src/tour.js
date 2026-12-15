@@ -270,10 +270,12 @@
   }
   $('startTour').onclick = start;
   $('skipTour').onclick = openAnalyzer;
+  $('equipment').addEventListener('openGuide', () => stop());
   window.addEventListener('keydown', (event) => {
     if (
       $('tour').hidden ||
       $('dialog').open ||
+      $('equipment').open ||
       event.target.matches('input') ||
       event.ctrlKey ||
       event.metaKey ||

@@ -431,7 +431,15 @@ $('pan').querySelector('input').oninput = (e) => {
   draw();
 };
 window.onkeydown = (e) => {
-  if ($('analyzer').hidden || $('dialog').open || e.ctrlKey || e.metaKey || e.target.matches('input')) return;
+  if (
+    $('equipment').open ||
+    $('analyzer').hidden ||
+    $('dialog').open ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.target.matches('input')
+  )
+    return;
   const id = { '+': 'in', '=': 'in', '-': 'out', 0: 'fit' }[e.key];
   if (id) $(id).click();
 };
