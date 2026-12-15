@@ -2,26 +2,37 @@
 
 Tracefold helps building controls engineers find where a QNX 8.0 controller spent its time during a late update. It runs on a Linux development host. The demo uses synthetic traces and works offline.
 
-**[Download the interactive demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)** · [Source code](tracefold/) · [Download the source ZIP](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-source.zip) · [Codelab](tracefold/docs/CODELAB.md)
+**[▶ Launch the interactive demo](https://petersun825.github.io/Tracefold-Devpost-kit/)** · [Open the analyzer](https://petersun825.github.io/Tracefold-Devpost-kit/#analyzer) · [Download the offline demo (ZIP)](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip)
 
-## Try the demo
+Click the preview to open Tracefold in your browser. Choose **Play tour** for a 70-second narrated walkthrough with captions, or explore at your own pace. No installation or account is required.
 
-1. Download **Tracefold-demo.zip** above. It contains a single offline HTML file.
-2. Open **Downloads**. If you still see the ZIP, double-click it to extract `Tracefold.html`. Safari may do this automatically.
-3. Open the extracted `Tracefold.html` in Safari or another modern browser. Choose **Play tour** for a 70-second narrated walkthrough with captions, or step through at your own pace.
+[![Launch Tracefold and investigate the late supply fan update in cycle 4](tracefold/docs/onboarding.png)](https://petersun825.github.io/Tracefold-Devpost-kit/)
 
-If you see HTML code on `raw.githubusercontent.com`, use the ZIP link above. GitHub serves raw HTML as plain text.
+## Try the investigation
 
-## What to explore
+The supply fan controller has 5 ms to finish each update. Cycle 4 took 6.83 ms. Choose **Inspect cycle 4** in the demo to see where the time went.
 
-![Tracefold showing seven supply fan updates, with cycle 4 over the 5 ms limit](tracefold/docs/onboarding.png)
+<details>
+<summary><strong>Reveal the finding and check the original events</strong></summary>
 
-1. **Incident** — Find the supply fan update that took 6.83 ms against a 5 ms deadline.
-2. **Diagnosis** — Inspect the 4.82 ms reply wait. Open **View trace evidence** to see the original QNX events.
-3. **Retest** — Compare two runs. Lower the deadline to 2.5 ms to see how many cycles miss it.
-4. **Impact** — Estimate the value of engineering time using your team's own assumptions.
+The controller spent **4.82 ms** waiting for a reply, about 71% of the cycle. The service had already received the request. A useful next step is to measure what the service did before answering.
 
-Choose **Open analyzer** to inspect individual threads, compare traces or export a report. Trace data stays on your machine.
+Compare [line 132](tracefold/examples/ahu.txt#L132) with [line 161](tracefold/examples/ahu.txt#L161) or choose **View trace evidence** in the demo. The thread moves from `THREPLY` to `THRUNNING`.
+
+</details>
+
+Choose **Compare runs** and move the deadline down to 2.5 ms. Then choose **Estimate impact** to explore what faster diagnosis could be worth to your team. **Open analyzer** lets you inspect individual threads, compare traces and export reports. Trace data stays on your machine.
+
+<details>
+<summary><strong>Run the demo offline, including in Safari</strong></summary>
+
+1. [Download Tracefold-demo.zip](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-demo.zip). It contains a single HTML file.
+2. Open **Downloads** and extract the ZIP if your browser hasn't already done so.
+3. Open the extracted `Tracefold.html` in a modern browser. GitHub's raw file view displays HTML as plain text.
+
+</details>
+
+[Source code](tracefold/) · [Download the source ZIP](https://github.com/petersun825/Tracefold-Devpost-kit/raw/refs/heads/main/Tracefold-source.zip) · [Codelab](tracefold/docs/CODELAB.md)
 
 ## Why it matters
 
