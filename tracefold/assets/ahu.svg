@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 154" fill="none">
+  <defs>
+    <pattern id="grid" width="64" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 0L64 26M0 26L64 0" stroke="#64e6d2" opacity=".19" stroke-width=".7"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".31" stop-color="white"/><stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="ends"><rect width="490" height="154" fill="url(#fade)"/></mask>
+    <mask id="sides"><rect width="490" height="154" fill="url(#floor)"/></mask>
+    <linearGradient id="roof" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#163334"/><stop offset=".56" stop-color="#22464a"/><stop offset="1" stop-color="#173239"/></linearGradient>
+    <linearGradient id="wall"><stop stop-color="#143032"/><stop offset="1" stop-color="#0f1d24"/></linearGradient>
+    <g id="fan" stroke="#74eed7" stroke-width="1" fill="#193638">
+      <circle r="24"/><circle r="21.7" fill="#101e24"/><circle r="17.5" opacity=".4" fill="none"/>
+      <path id="blade" d="M-2 0Q-18 -7 -10 -16Q1 -23 4 -16L2 -3Z" fill="#26514f"/>
+      <use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+      <circle r="5"/><circle r="2" fill="#61e4c5"/>
+    </g>
+    <pattern id="vents" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2H4" stroke="#69d7c4" opacity=".75"/></pattern>
+    <g id="grill" stroke="#54baac" stroke-width=".8"><rect width="32" height="40" rx="1" fill="url(#vents)"/><path d="M4 0V40M28 0V40"/></g>
+    <g id="dot"><circle r="5" fill="#132629" stroke="#50baad"/><circle r="2" fill="#88f8d6"/></g>
+  </defs>
+  <g mask="url(#ends)">
+    <g mask="url(#sides)"><rect width="490" height="154" fill="url(#grid)"/></g>
+    <g stroke="#356e6a" stroke-width=".85" stroke-linejoin="round">
+      <path d="M5 13L69 39V105L144 135M30 7L99 35V96L190 133M69 39L99 27M99 35L120 26M75 42V82L147 111"/>
+      <path d="M0 106L67 79 154 114 239 80 449 165M331 152L409 120V63L480 34M331 20L415 54V107L486 78M460 125L369 88V31L423 9" stroke-dasharray="3 4"/>
+      <path d="M0 85L100 126 161 101M0 93L100 134 168 106M259 117L352 79 425 109 490 83M265 121L352 86 424 115 490 89" stroke="#47968b"/>
+      <path d="M216 38L184 25V4M220 37L190 25V0M313 83L418 41V1M320 86L426 43V4M348 88L454 45V0M355 91L462 48V8"/>
+      <use href="#dot" x="409" y="120"/><use href="#dot" x="99" y="96"/><use href="#dot" x="100" y="126"/>
+    </g>
+    <g stroke="#5fb9ac" stroke-linejoin="round" stroke-width=".95">
+      <path d="M136 81L268 135 351 101 221 47Z" fill="#102526"/>
+      <path d="M136 81V87L268 141 351 107V101L268 135ZM268 135V141" fill="#17383c"/>
+      <path d="M143 27V81L268 132V78Z" fill="url(#wall)"/>
+      <path d="M268 132V78L344 47V101Z" fill="#14292d"/>
+      <path d="M143 27L219 1 344 47 268 78Z" fill="url(#roof)" stroke="#79dcca"/>
+      <path d="M143 31L268 82 344 51M143 77L268 128 344 97M188 45V99M224 60V114M188 45L264 18M224 60L300 31M306 63V116"/>
+      <path d="M147 32L219 8 338 50" opacity=".55"/>
+      <g transform="matrix(1 .407 0 1 144 30)">
+        <use href="#grill" x="6" y="4"/>
+        <rect x="49" y="4" width="26" height="40" rx="1.5"/><path d="M54 9h16v8H54ZM53 27v6M54 38h16"/>
+        <rect x="57" y="12" width="9" height="2" fill="#68f4ce" stroke="none"/>
+        <use href="#grill" x="85" y="4"/>
+      </g>
+      <g transform="matrix(.74 -.302 0 .96 287 97)"><use href="#fan"/><use href="#fan" x="51"/></g>
+      <path d="M204 25L241 12 316 40 279 55Z" fill="#193b3c"/><path d="M204 25V28L279 59 316 44V40M279 55V59"/>
+      <g transform="matrix(1 .40 -1 .38 241 24)"><use href="#fan" transform="scale(.66)"/></g>
+      <g transform="matrix(1 .40 -1 .38 278 38)"><use href="#fan" transform="scale(.66)"/></g>
+      <path d="M123 93L123 50 77 31 77 4M117 95V53L71 34V8M124 70L143 62M124 77L143 69"/>
+      <path d="M268 140L268 152M137 85L137 97M351 104V116M141 88L266 139M347 107L272 138" stroke-dasharray="2 4"/>
+      <use href="#dot" x="123" y="70"/><use href="#dot" x="369" y="88"/>
+    </g>
+  </g>
+</svg>

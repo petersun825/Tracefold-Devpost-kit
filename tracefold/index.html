@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>Tracefold · Building controls analyzer</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+            <path d="m2 18 8-13h8l-8 13zM6 29 21 5h8L14 29zM17 29l8-13h7l-8 13z" fill="currentColor" /></svg
+          >Tracefold
+        </div>
+        <span class="edition">QNX 8.0</span>
+        <div class="tools">
+          <button id="guide" class="quiet" data-icon="book"><span>Capture guide</span></button>
+          <button id="export" data-icon="download"><span>Export report</span></button>
+          <button id="import" class="solid" data-icon="upload"><span>Import trace</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="intro">
+          <div class="eyebrow">
+            <span class="tiny" data-icon="building"></span> Building controls
+            <span class="slash">/</span> Timing analysis
+          </div>
+          <div class="title">
+            <h1><button id="switch" aria-label="Choose trace"></button></h1>
+            <span id="sample" data-icon="flask">Synthetic trace</span>
+          </div>
+          <div id="metadata"></div>
+        </div>
+        <div class="art" aria-hidden="true"></div>
+      </section>
+      <div id="warnings" hidden></div>
+      <section class="summary panel" aria-label="Timing summary">
+        <div id="metrics"></div>
+        <div class="tools">
+          <button data-icon="sliders" id="settings">Limits</button
+          ><button data-icon="compare" id="compare">Compare</button>
+        </div>
+      </section>
+      <section class="panel chart" aria-label="Thread timeline">
+        <div class="toolbar">
+          <h2>Thread timeline</h2>
+          <div class="legend">
+            <span class="run">Running</span><span class="ready">Ready</span><span class="ipc">IPC</span
+            ><span class="mutex">Mutex</span><span class="over">Over budget</span>
+          </div>
+          <div class="tools">
+            <button
+              id="filter"
+              data-icon="filter"
+              title="Filter threads"
+              aria-label="Filter threads"
+            ></button>
+            <div class="joined">
+              <button data-icon="minus" id="out" title="Zoom out (−)" aria-label="Zoom out"></button>
+              <button id="factor" title="Reset zoom">1×</button>
+              <button data-icon="plus" id="in" title="Zoom in (+)" aria-label="Zoom in"></button>
+            </div>
+            <button id="fit" data-icon="fit" title="Fit full trace (0)" aria-label="Fit full trace"></button>
+          </div>
+        </div>
+        <div id="axis"></div>
+        <div id="rows"></div>
+        <div id="pan" hidden>
+          <span>Pan window</span
+          ><input type="range" min="0" max="10000" value="0" aria-label="Pan timeline" />
+        </div>
+        <div id="filterBar" hidden></div>
+      </section>
+      <div class="bottom">
+        <section class="panel list">
+          <div class="toolbar">
+            <div class="tabs"><button id="waits"></button><button id="cycles"></button></div>
+            <label class="check"><input id="all" type="checkbox" />Show all</label>
+          </div>
+          <div id="results"></div>
+        </section>
+        <section class="panel details">
+          <div class="toolbar">
+            <h2>Interval inspector</h2>
+            <button class="quiet" id="focus" data-icon="focus">Focus</button>
+          </div>
+          <div id="inspector"></div>
+        </section>
+      </div>
+      <footer><span data-icon="shield">Local analysis · No uploads</span><span>Tracefold 1.0</span></footer>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="toolbar">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" class="quiet" data-icon="x" aria-label="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="tip" hidden></div>
+
+    <script src="src/trace.js"></script>
+    <script src="src/samples.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

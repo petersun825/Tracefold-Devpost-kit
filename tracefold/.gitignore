@@ -1,0 +1,8 @@
+*.kev
+*.local.txt
+*.report.json
+qnx/reply_lab
+node_modules/
+.DS_Store
+__pycache__/
+dist/
