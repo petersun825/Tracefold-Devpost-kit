@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Watch Tracefold trace a late fan update back to two QNX thread events, then try the interactive building controls demo."
+    />
+    <link rel="icon" href="data:," />
+    <title>Watch Tracefold · Building controls on QNX 8.0</title>
+    <style>
+      @font-face {
+        font-family: Geist;
+        src: url(../tracefold/assets/geist.woff2);
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --mint: #68efca;
+        --muted: #abb9c6;
+        --line: #2a333e;
+        --panel: #131920;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #0b0f14;
+        color: #f2f5f9;
+        font:
+          15px/1.5 Geist,
+          system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      a {
+        color: var(--mint);
+        text-underline-offset: 4px;
+        text-decoration-color: #45746e;
+      }
+      a:hover {
+        text-decoration-color: currentColor;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #10151b;
+      }
+      header div,
+      main {
+        width: min(92%, 1400px);
+        margin: auto;
+      }
+      header div,
+      .brand,
+      .top,
+      nav,
+      .downloads,
+      footer,
+      button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header div {
+        height: 70px;
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 23px;
+        letter-spacing: -0.9px;
+        color: inherit;
+        gap: 7px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      .brand svg {
+        color: var(--mint);
+      }
+      .try {
+        font-weight: 600;
+        background: var(--mint);
+        border-radius: 7px;
+        color: #0a231f;
+        padding: 9px 16px;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .try:hover {
+        background: #a0fbe4;
+      }
+      main {
+        margin: clamp(24px, 4.6vh, 65px) auto;
+      }
+      h1 {
+        font-size: clamp(27px, 2.9vw, 44px);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+        margin: 7px 0 0;
+      }
+      .tag {
+        font:
+          500 12px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 1.25px;
+        color: var(--mint);
+      }
+      .top {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      nav {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 4px;
+        gap: 3px;
+      }
+      nav a {
+        padding: 9px 12px;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 14px;
+        white-space: nowrap;
+        border-radius: 6px;
+        font-weight: 550;
+      }
+      nav a:hover,
+      button:hover {
+        background: #1e2932;
+        color: white;
+      }
+      nav a[aria-current],
+      button[aria-current] {
+        background: #173731;
+        color: var(--mint);
+      }
+      .player {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(268px, 23vw, 325px);
+        gap: 20px;
+        align-items: start;
+      }
+      video {
+        display: block;
+        background: #050a0e;
+        width: 100%;
+        aspect-ratio: 16/9;
+        object-fit: contain;
+        border-radius: 13px;
+        border: 1px solid #303b45;
+      }
+      video::cue {
+        font-family: system-ui, sans-serif;
+        background: #020812df;
+        color: #fff;
+      }
+      .chapters {
+        background: var(--panel);
+        border-radius: 13px;
+        border: 1px solid var(--line);
+        padding: 14px;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 570;
+        letter-spacing: -0.5px;
+        margin: 2px 10px 14px;
+      }
+      button {
+        width: 100%;
+        padding: 12px 9px;
+        text-align: left;
+        border: 0;
+        border-radius: 7px;
+        color: #d2dbe3;
+        cursor: pointer;
+        background: none;
+        font:
+          500 14px/1.3 Geist,
+          system-ui,
+          sans-serif;
+      }
+      button span {
+        font:
+          13px ui-monospace,
+          monospace;
+        color: var(--muted);
+      }
+      button[aria-current] span {
+        color: inherit;
+      }
+      button:focus-visible,
+      video:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      .downloads {
+        margin: 17px 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .downloads div {
+        display: flex;
+        gap: 20px;
+      }
+      .downloads span,
+      footer {
+        color: var(--muted);
+      }
+      footer {
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      footer p {
+        margin: 0;
+        max-width: 76ch;
+      }
+      #error {
+        font-size: 14px;
+        color: #ffbf8f;
+      }
+      @media (max-width: 960px) {
+        .player {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .chapters {
+          margin-bottom: 20px;
+        }
+        #times {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .top {
+          margin-bottom: 17px;
+        }
+        .downloads {
+          margin: 13px 0 17px;
+        }
+      }
+      @media (max-width: 590px) {
+        #times {
+          display: block;
+        }
+        header div {
+          height: 60px;
+        }
+        .brand {
+          font-size: 20px;
+        }
+        .try {
+          font-size: 13px;
+          padding: 8px 11px;
+        }
+        nav {
+          width: 100%;
+        }
+        nav a {
+          flex: auto;
+          text-align: center;
+          font-size: 13px;
+          padding: 8px 4px;
+        }
+        .downloads {
+          font-size: 13px;
+          gap: 8px;
+        }
+        .chapters {
+          padding: 11px;
+        }
+        .downloads div {
+          gap: 15px;
+        }
+        button {
+          padding: 13px 9px;
+        }
+        .top {
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="../"
+          ><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true">
+            <path fill="currentColor" d="M2 18 10 5h8l-8 13zM6 29 21 5h8L14 29zM17 29l8-13h7l-8 13z" /></svg
+          >Tracefold</a
+        >
+        <a class="try" href="../">Try the demo</a>
+      </div>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="tag">BUILDING CONTROLS &nbsp; / &nbsp; QNX 8.0</div>
+          <h1>Why did the fan update run late?</h1>
+        </div>
+        <nav aria-label="Video selection">
+          <a id="full" href="./">Walkthrough · 2:17</a>
+          <a id="short" href="?cut=trailer">Trailer · 1:19</a>
+        </nav>
+      </div>
+      <div class="player">
+        <div>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            id="movie"
+            poster="preview.jpg"
+            aria-label="Tracefold video demonstration"
+          >
+            <a href="../Tracefold-guided-demo.mp4">Open MP4</a>
+          </video>
+          <p hidden id="error" role="status">
+            Playback is unavailable in this browser. Download the MP4 or open the interactive demo above.
+          </p>
+          <div class="downloads">
+            <span>1080p &nbsp;·&nbsp; English narration and captions</span>
+            <div>
+              <a id="mp4" download href="../Tracefold-guided-demo.mp4">Download MP4</a
+              ><a id="srt" download href="../Tracefold-guided-demo.en.srt">Captions (SRT)</a>
+            </div>
+          </div>
+        </div>
+        <section class="chapters" aria-labelledby="chapterTitle">
+          <h2 id="chapterTitle">Chapters</h2>
+          <div id="times"></div>
+        </section>
+      </div>
+      <footer>
+        <p>
+          The demo uses synthetic traces. Equipment compatibility and customer savings have yet to be
+          verified.
+        </p>
+        <a href="../#equipment">Explore the equipment guide</a>
+        <a href="https://github.com/petersun825/Tracefold-Devpost-kit">Source on GitHub</a>
+      </footer>
+    </main>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const short = new URLSearchParams(location.search).get('cut') === 'trailer';
+      const path = '../Tracefold-' + (short ? 'trailer' : 'guided-demo');
+      const movie = get('movie');
+      get(short ? 'short' : 'full').setAttribute('aria-current', 'page');
+      get('mp4').href = path + '.mp4';
+      get('srt').href = path + '.en.srt';
+      movie.addEventListener('error', () => (get('error').hidden = false));
+      const track = document.createElement('track');
+      Object.assign(track, { kind: 'captions', label: 'English', srclang: 'en', src: path + '.en.vtt' });
+      movie.append(track);
+      movie.src = path + '.mp4';
+      const chapters = [
+        [0, 'The late fan update'],
+        [16.5, 'The 4.82 ms wait'],
+        [24.667, 'Inside the QNX kernel'],
+        [short ? 33.208 : 40.667, 'Focus on the fan thread'],
+        [short ? 39.208 : 46.667, 'Two lines of evidence'],
+        [short ? 47.833 : 61.625, 'Check the equipment'],
+        [short ? 58.833 : 72.625, 'What a gateway can see'],
+        ...(short
+          ? [[67.292, 'Compare runs']]
+          : [
+              [81.083, 'Capture and import'],
+              [92.083, 'Retest the deadline'],
+              [104.583, 'Estimate engineering time'],
+              [125.417, 'Export and check builds'],
+            ]),
+      ];
+      const buttons = chapters.map(([t, text]) => {
+        const btn = document.createElement('button');
+        const stamp = document.createElement('span');
+        stamp.textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+        btn.append(stamp, text);
+        btn.onclick = () => {
+          movie.currentTime = t;
+          movie.play().catch(() => {});
+          if (movie.getBoundingClientRect().top < 0) movie.scrollIntoView({ block: 'center' });
+        };
+        get('times').append(btn);
+        return btn;
+      });
+      function markChapter() {
+        const t = movie.currentTime + 0.01;
+        buttons.forEach((button, i) => {
+          if (t >= chapters[i][0] && (!chapters[i + 1] || t < chapters[i + 1][0]))
+            button.setAttribute('aria-current', 'true');
+          else button.removeAttribute('aria-current');
+        });
+      }
+      movie.addEventListener('timeupdate', markChapter);
+      movie.addEventListener('seeked', markChapter);
+      markChapter();
+    </script>
+  </body>
+</html>
